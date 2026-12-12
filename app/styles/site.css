@@ -83,7 +83,7 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .price-stage.solo { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 .price-stage.solo .price-incl { align-items: center; } .price-stage.solo .actions { justify-content: center; } .price-stage.solo .price-big { justify-content: center; }
 /* Stipple across the whole panel, like the illustrations. */
-.price-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1.5px); background-size: 9px 9px; }
+.price-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1.5px); background-size: 9px 9px; }
 .price-main { display: flex; flex-direction: column; gap: 24px; }
 .price-eyebrow { font-size: 20px; line-height: 26px; font-weight: 500; color: #c7d0e6; }
 .price-big { display: flex; align-items: baseline; gap: 0.12em; font-size: clamp(88px, 12vw, 176px); line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
@@ -92,7 +92,7 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .price-incl { display: flex; flex-direction: column; gap: 10px; color: #dbe3f6; }
 .price-incl li { display: flex; align-items: center; gap: 12px; }
 .price-incl li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: rgba(120,170,255,0.22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23bcd3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); }
-.price-list { padding: 28px 32px 12px; border-radius: 32px; background: rgba(255,255,255,0.07); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 60px -30px rgba(0,0,0,0.6); }
+.price-list { padding: 28px 32px 12px; border-radius: 32px; background: var(--navy-deep); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 60px -30px rgba(0,0,0,0.6); }
 .price-list h3 { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4e6; padding-bottom: 12px; }
 .price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.12); }
 .price-list .name { font-weight: 500; color: #fff; } .price-list .note { font-size: 14px; line-height: 20px; color: #9fb0d6; }
