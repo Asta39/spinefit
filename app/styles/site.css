@@ -199,7 +199,14 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
   .grid { grid-template-columns: minmax(0, 1fr); } .grid > * { grid-column: auto; }
   .grid { gap: 48px; }
   .stage { height: 380px; margin-top: 0; } .stage-ill { width: 360px; height: 360px; max-width: 100%; }
-  .hero-facts { grid-template-columns: minmax(0, 1fr); padding-top: 8px; } .hero-facts li { padding: 16px 0; } .hero-facts li + li { border-left: 0; border-top: 1px solid rgba(0,0,0,0.08); } .hero-facts img { width: 48px; height: 48px; }
+  /* Phones: a two-by-two grid, small icon above its two lines, hairlines between the cells. */
+  .hero-facts { grid-template-columns: 1fr 1fr; margin-top: 8px; padding-top: 0; }
+  .hero-facts li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 0 20px 16px; }
+  .hero-facts li:nth-child(odd) { padding-left: 0; padding-right: 16px; }
+  .hero-facts li + li { border-left: 0; } .hero-facts li:nth-child(even) { border-left: 1px solid rgba(0,0,0,0.08); }
+  .hero-facts li:nth-child(n+3) { border-top: 1px solid rgba(0,0,0,0.08); }
+  .hero-facts img { width: 32px; height: 32px; filter: drop-shadow(0 3px 4px rgba(11,31,75,0.14)); }
+  .hero-facts strong { font-size: 15px; line-height: 20px; } .hero-facts span { font-size: 13px; line-height: 18px; }
   .tile-feature .ill-box { width: 300px; margin-top: 8px; }
   .split, .page-hero, .book, .find { grid-template-columns: minmax(0, 1fr); }
   .find { gap: 32px; } .map.find-map { min-height: 0; height: auto; aspect-ratio: 4 / 3; border-radius: 28px; } .find-facts div { grid-template-columns: 120px minmax(0, 1fr); }
