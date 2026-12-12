@@ -94,12 +94,16 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin-top: 12px; color: var(--ink-secondary); max-width: 60ch; }
 .closing { padding: 96px 0; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
-.footer { background: var(--surface-sunken); padding: 40px 0; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
-.footer h2 { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
-.footer li a, .footer p { font-size: 13px; line-height: 24px; color: var(--ink-secondary); text-decoration: none; }
+.footer { background: var(--surface-sunken); padding: 72px 0 0; overflow: hidden; }
+.footer .wrap { container-type: inline-size; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+.footer h2 { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+.footer li a, .footer p { font-size: 15px; line-height: 30px; color: var(--ink-secondary); text-decoration: none; }
 .footer li a:hover { color: var(--ink); text-decoration: underline; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 20px; }
+.footer-base p { font-size: 13px; line-height: 20px; }
+/* The wordmark: as wide as the page, greyed out, fading into the footer and cut off at the bottom edge. */
+.footer p.footer-mark { margin: 48px 0 -0.1em; font-size: 30cqw; line-height: 0.92; font-weight: 600; letter-spacing: -0.055em; white-space: nowrap; text-align: center; user-select: none; color: transparent; background: linear-gradient(180deg, #c4c4cc 0%, #dcdce2 55%, rgba(232,232,237,0.35) 100%); -webkit-background-clip: text; background-clip: text; }
 
 /* inner pages */
 .page-hero { padding-top: 72px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }

@@ -37,6 +37,7 @@ export function Footer() {
             <p>© Spinefit. All rights reserved.</p>
             <p>Your details are only used to arrange your visit.</p>
           </div>
+          <p className="footer-mark" aria-hidden="true">Spinefit</p>
         </div>
       </footer>
     </>
