@@ -54,7 +54,7 @@ img, video { max-width: 100%; }
    panel and the booking summary. */
 .tile { position: relative; }
 .card { overflow: hidden; border-radius: 36px; background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f5f5f7 60%, #ececf0 100%); box-shadow: var(--shadow-tile); }
-.tile-dark { overflow: hidden; background: radial-gradient(120% 100% at 50% -10%, #2a4a94 0%, #0b1f4b 45%, #050f28 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 40px 70px -40px rgba(11,31,75,0.7); color: #c7d0e6; }
+.tile-dark { overflow: hidden; background: var(--navy); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 40px 70px -40px rgba(11,31,75,0.7); color: #c7d0e6; }
 .tile-dark .h-3, .tile-dark .h-4 { color: #fff; }
 a.tile { display: flex; flex-direction: column; text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { a.tile:hover h3 { color: var(--link); } a.tile:hover .pill-link { background: var(--action-tint); } }
@@ -82,19 +82,17 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .price-stage { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: center; padding: 88px 72px; border-radius: 44px; }
 .price-stage.solo { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 .price-stage.solo .price-incl { align-items: center; } .price-stage.solo .actions { justify-content: center; } .price-stage.solo .price-big { justify-content: center; }
-/* Two soft lights drifting slowly behind the price, and a corner of stipple like the illustrations. */
-.price-stage::before { content: ""; position: absolute; inset: -30%; z-index: -1; background: radial-gradient(34% 40% at 28% 34%, rgba(27,143,232,0.55), transparent 70%), radial-gradient(30% 36% at 76% 70%, rgba(126,150,255,0.38), transparent 70%); filter: blur(30px); animation: price-drift 18s ease-in-out infinite alternate; }
+/* A corner of stipple, like the illustrations. */
 .price-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.32) 1px, transparent 1.5px); background-size: 9px 9px; -webkit-mask-image: radial-gradient(70% 80% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(70% 80% at 100% 0%, #000 0%, transparent 70%); }
-@keyframes price-drift { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 100% { transform: translate(7%, 5%) rotate(14deg) scale(1.12); } }
 .price-main { display: flex; flex-direction: column; gap: 24px; }
 .price-eyebrow { font-size: 20px; line-height: 26px; font-weight: 500; color: #c7d0e6; }
 .price-big { display: flex; align-items: baseline; gap: 0.12em; font-size: clamp(88px, 12vw, 176px); line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
 .price-big .cur { font-size: 0.24em; letter-spacing: 0.02em; font-weight: 500; color: #9fb4e6; }
-.price-big .amt { background: linear-gradient(180deg, #ffffff 25%, #9db3ea 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 18px 40px rgba(27,143,232,0.45)); }
+.price-big .amt { color: #fff; }
 .price-incl { display: flex; flex-direction: column; gap: 10px; color: #dbe3f6; }
 .price-incl li { display: flex; align-items: center; gap: 12px; }
 .price-incl li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: rgba(120,170,255,0.22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23bcd3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); }
-.price-list { padding: 28px 32px 12px; border-radius: 32px; background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 60px -30px rgba(0,0,0,0.6); }
+.price-list { padding: 28px 32px 12px; border-radius: 32px; background: rgba(255,255,255,0.07); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 60px -30px rgba(0,0,0,0.6); }
 .price-list h3 { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4e6; padding-bottom: 12px; }
 .price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.12); }
 .price-list .name { font-weight: 500; color: #fff; } .price-list .note { font-size: 14px; line-height: 20px; color: #9fb0d6; }
@@ -182,5 +180,4 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .price-stage::before { animation: none; }
 }

@@ -62,7 +62,7 @@ The full copy, call-to-action and booking-flow rules are in the **Copy, CTAs and
 ## Shape and depth
 
 - Radii: `radius-sm` for badges, `radius-md` for fields and slots, `radius-lg` for cards, `radius-xl` for sheets, `radius-tile` for the website's two cards. **Every button is a pill** (`radius-pill`), as are segmented controls, chips and glass capsules.
-- **Few cards.** On the website, content sits straight on the white page, separated by space and hairlines. Only two things are cards: the dark price panel (`navy`, lit from above, one per page at most) and the booking summary (a soft light from above, a white top edge and `shadow-tile`). Don't box sections, illustrations or lists. In Desk, cards stay flat with a `line` border.
+- **Few cards.** On the website, content sits straight on the white page, separated by space and hairlines. Only two things are cards: the dark price panel (solid `navy`, one per page at most) and the booking summary (a soft light from above, a white top edge and `shadow-tile`). Don't box sections, illustrations or lists. In Desk, cards stay flat with a `line` border.
 - Shadows: `shadow-gloss` on primary buttons, `shadow-tile` on the booking summary card, `shadow-sheet` for bottom sheets, `shadow-pop` for menus and toasts.
 - **Gloss, the way apple.com does it.** The sticky header is frosted glass: `glass` with `backdrop-filter: saturate(1.8) blur(20px)` and a hairline edge. Buttons carry a lit top edge (`--gloss-fill` and `shadow-gloss`). Gradients are only ever light: top-lit fills and the sheen on one large number. No coloured gradient washes, no glow, no glass in Desk.
 
