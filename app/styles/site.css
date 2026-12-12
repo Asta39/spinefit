@@ -82,8 +82,8 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .price-stage { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: center; padding: 88px 72px; border-radius: 44px; }
 .price-stage.solo { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 .price-stage.solo .price-incl { align-items: center; } .price-stage.solo .actions { justify-content: center; } .price-stage.solo .price-big { justify-content: center; }
-/* A corner of stipple, like the illustrations. */
-.price-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.32) 1px, transparent 1.5px); background-size: 9px 9px; -webkit-mask-image: radial-gradient(70% 80% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(70% 80% at 100% 0%, #000 0%, transparent 70%); }
+/* Stipple across the whole panel, like the illustrations. */
+.price-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1.5px); background-size: 9px 9px; }
 .price-main { display: flex; flex-direction: column; gap: 24px; }
 .price-eyebrow { font-size: 20px; line-height: 26px; font-weight: 500; color: #c7d0e6; }
 .price-big { display: flex; align-items: baseline; gap: 0.12em; font-size: clamp(88px, 12vw, 176px); line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
