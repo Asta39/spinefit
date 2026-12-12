@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ill ill-stretch" viewBox="0 0 400 420" role="img" aria-label="A person stretching with both arms overhead, swaying gently from side to side">
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="1.2" cy="1.2" r="0.8" fill="#0b1f4b"></circle></pattern>
+<filter id="wob1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"></feDisplacementMap></filter>
+<filter id="wob2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"></feDisplacementMap></filter>
+</defs>
+
+<g class="ill-ink">
+<path class="blk" d="M58 402 C40 380 44 340 66 330 C62 352 78 356 84 340 C96 352 100 380 88 402 Z"></path>
+<path d="M30 402 L372 402"></path>
+<path class="dot" d="M168 232 C160 290 150 340 140 384 L188 388 C194 350 200 310 206 286 C212 312 222 352 232 388 L280 384 C268 340 252 290 244 232 Z"></path>
+<path class="blk" d="M138 384 C120 384 112 396 118 402 L187 402 L188 388 Z"></path>
+<path class="blk" d="M232 388 L233 402 L300 402 C306 394 296 384 280 384 Z"></path>
+<g class="sway">
+<path class="wht" d="M170 160 C150 110 164 64 196 34 L212 50 C190 76 184 112 198 150 Z"></path>
+<path class="wht" d="M242 160 C262 110 248 64 216 34 L200 50 C222 76 228 112 214 150 Z"></path>
+<circle class="wht" cx="206" cy="34" r="11"></circle>
+<path class="wht" d="M166 238 C158 190 166 152 186 136 L226 136 C246 152 254 190 246 238 Z"></path>
+<path d="M172 222 C196 230 218 230 240 222"></path>
+<circle class="wht" cx="206" cy="106" r="25"></circle>
+<path class="blk" d="M181 104 C176 76 236 76 231 104 C222 90 190 90 181 104 Z"></path>
+<circle class="blk" cx="206" cy="74" r="10"></circle>
+<path d="M194 108 q5 4 9 0 M210 108 q5 4 9 0 M199 119 q7 6 14 0"></path>
+<g class="tick"><path d="M168 30 l-12 -8 M160 48 l-15 -2 M246 30 l12 -8 M252 48 l15 -2"></path></g>
+</g>
+<path class="sq" d="M318 214 c-24 -6 -22 -38 0 -34 c22 4 14 36 -6 30 c-20 -6 -10 -40 16 -44"></path>
+<path class="sq" d="M70 190 c16 -14 30 4 16 14 c-14 10 -24 -12 -4 -22"></path>
+</g>
+</svg>

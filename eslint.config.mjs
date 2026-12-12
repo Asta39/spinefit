@@ -12,7 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Static copy of the design system, published at /system on GitHub Pages.
+    // Design system source, built into /system on GitHub Pages by scripts/build-system.mjs.
     "design-system/**",
   ]),
 ]);

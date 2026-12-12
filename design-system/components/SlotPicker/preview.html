@@ -1,0 +1,17 @@
+<!-- @dsCard group="Booking" height=230 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SlotPicker — preview</title></head>
+<body>
+<div id="root" class="sf-stack"></div>
+<script>
+  var S = window.Spinefit, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(S.SlotPicker, {defaultValue:'mon 10:00', days:[
+    {id:'mon', weekday:'Mon', date:'14', slots:[{time:'08:00', available:false},{time:'09:00'},{time:'10:00'},{time:'11:30'},{time:'14:00', available:false},{time:'16:30'},{time:'18:00'}]},
+    {id:'tue', weekday:'Tue', date:'15', slots:[{time:'09:00'},{time:'12:00'},{time:'17:00'}]},
+    {id:'wed', weekday:'Wed', date:'16', slots:[]},
+    {id:'thu', weekday:'Thu', date:'17', slots:[{time:'08:00'},{time:'10:30'}]},
+    {id:'sat', weekday:'Sat', date:'19', slots:[{time:'09:00'},{time:'11:00'},{time:'13:00'}]}]}));
+</script>
+</body>
+</html>

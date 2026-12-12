@@ -31,4 +31,4 @@ Every push to `main` publishes a preview:
 - Website: https://asta39.github.io/spinefit/
 - Design system: https://asta39.github.io/spinefit/system/
 
-`npm run build:pages` makes the same static copy locally in `out/`. The preview is hidden from search engines. The `design-system/` folder is a static copy of the design system; its source lives outside this repository, so the copy has to be regenerated when the system changes.
+`npm run build:pages` makes the same static copy locally in `out/`. The preview is hidden from search engines. The `design-system/` folder is the design system's source: brand book, tokens, components and illustrations. `scripts/build-system.mjs` builds its page from that source on every deploy, so editing the source and pushing updates the page.

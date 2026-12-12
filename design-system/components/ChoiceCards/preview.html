@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ChoiceCards — preview</title></head>
+<body>
+<div id="root" class="sf-stack"></div>
+<script>
+  var S = window.Spinefit, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(S.ChoiceCards, {name:'visit', legend:'What would you like to book?', defaultValue:'assess', options:[
+    {value:'assess', label:'Initial assessment', detail:'Includes your first treatment', price:'KES 3,500'},
+    {value:'follow', label:'Follow-up session', detail:'For people already in treatment', price:'KES 3,500'},
+    {value:'cupping', label:'Dry cupping', price:'KES 2,500'},
+    {value:'home', label:'Home visit', detail:'Your physio comes to you', price:'from KES 4,500'}]}));
+</script>
+</body>
+</html>

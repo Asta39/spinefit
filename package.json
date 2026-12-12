@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:pages": "GITHUB_PAGES=1 next build && cp -R design-system out/system && touch out/.nojekyll",
+    "build:pages": "GITHUB_PAGES=1 next build && node scripts/build-system.mjs out/system && touch out/.nojekyll",
     "start": "next start",
     "lint": "eslint"
   },
@@ -20,6 +20,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "marked": "^18.4.1",
     "typescript": "^5"
   }
 }

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TextField — preview</title></head>
+<body>
+<div id="root" class="sf-stack"></div>
+<script>
+  var S = window.Spinefit, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(S.TextField, {label:'Your name', autoComplete:'name', placeholder:'e.g. Wanjiru Kamau'}),
+    h(S.TextField, {label:'Mobile number', type:'tel', inputMode:'tel', autoComplete:'tel', prefix:'+254', defaultValue:'712 34', error:'That number looks short. Enter a Kenyan mobile number, like 0712 345 678.'}),
+    h(S.TextField, {label:'What brings you in', optional:true, help:"A few words is enough, like 'lower back'. No medical history needed."})));
+</script>
+</body>
+</html>

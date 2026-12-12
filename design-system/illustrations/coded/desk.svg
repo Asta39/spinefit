@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ill ill-desk" viewBox="0 0 400 360" role="img" aria-label="A person at a laptop slowly tilting their head from side to side to loosen a stiff neck">
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="1.2" cy="1.2" r="0.8" fill="#0b1f4b"></circle></pattern>
+<filter id="wob1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"></feDisplacementMap></filter>
+<filter id="wob2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"></feDisplacementMap></filter>
+</defs>
+
+<g class="ill-ink">
+<path d="M30 340 L370 340"></path>
+<path class="dot" d="M108 262 C100 210 112 168 148 158 L190 158 C224 168 234 212 230 262 Z"></path>
+<g class="tilt">
+<circle class="wht" cx="170" cy="120" r="27"></circle>
+<path class="blk" d="M144 118 C138 82 200 78 198 114 C188 98 158 98 144 118 Z"></path>
+<circle cx="161" cy="122" r="8"></circle><circle cx="182" cy="122" r="8"></circle><path d="M169 122 l5 0 M176 136 q-6 4 -12 0"></path>
+</g>
+<path class="acc-line" d="M158 150 q12 8 26 0"></path>
+<path class="wht" d="M204 180 C234 196 250 222 250 250 L232 254 C230 232 218 214 196 204 Z"></path>
+<path class="blk" d="M262 176 L340 176 L328 252 L250 252 Z"></path>
+<circle class="wht" cx="296" cy="214" r="6"></circle>
+<path class="wht" d="M214 252 L332 252 L332 262 L214 262 Z"></path>
+<path d="M60 262 L372 262 M84 262 L78 340 M350 262 L356 340"></path>
+<circle class="wht" cx="240" cy="250" r="9"></circle>
+<path class="sq" d="M214 78 c12 -18 34 -6 24 10 c-10 16 -30 0 -14 -14 c14 -10 30 -4 34 10"></path>
+<g class="tick"><path d="M118 92 l-12 -8 M112 112 l-15 0"></path></g>
+<path class="blk" d="M52 262 C40 246 44 222 58 216 C56 230 66 232 70 222 C78 232 80 250 72 262 Z"></path>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ill ill-knee" viewBox="0 0 400 380" role="img" aria-label="A person sitting on a box, slowly straightening and bending one knee">
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="1.2" cy="1.2" r="0.8" fill="#0b1f4b"></circle></pattern>
+<filter id="wob1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"></feDisplacementMap></filter>
+<filter id="wob2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"></feDisplacementMap></filter>
+</defs>
+
+<g class="ill-ink">
+<path d="M30 350 L370 350"></path>
+<path class="dot" d="M246 236 L272 236 L268 330 L246 330 Z"></path>
+<path class="blk" d="M244 330 L270 330 C284 332 290 344 286 350 L244 350 Z"></path>
+<path class="wht" d="M106 240 L226 240 L226 350 L106 350 Z"></path>
+<path d="M106 262 L226 262 M150 300 l30 0"></path>
+<path class="wht" d="M132 240 C124 190 132 150 158 138 L196 138 C216 150 222 196 216 240 Z"></path>
+<path class="dot" d="M150 226 L268 218 C284 218 286 250 270 252 L150 256 Z"></path>
+<g class="shin">
+<path class="dot" d="M256 228 C270 222 286 230 286 244 L282 322 L258 322 Z"></path>
+<path class="blk" d="M256 322 L284 322 C298 324 306 336 300 342 L256 342 Z"></path>
+</g>
+<circle class="acc" cx="270" cy="234" r="6"></circle>
+<path class="wht" d="M166 158 C156 200 182 228 234 230 L236 212 C206 210 190 192 192 158 Z"></path>
+<circle class="wht" cx="238" cy="221" r="9"></circle>
+<circle class="wht" cx="178" cy="106" r="25"></circle>
+<path class="blk" d="M152 110 C146 70 206 66 204 102 C196 88 168 86 160 104 C160 118 158 128 150 134 C150 124 152 118 152 110 Z"></path>
+<path d="M176 108 q4 -4 8 0 M190 108 q4 -4 8 0 M180 119 q7 5 13 0 M199 104 l5 8 l-5 1"></path>
+<g class="tick"><path d="M300 200 l12 -10 M306 222 l16 -2 M292 184 l6 -14"></path></g>
+<path class="sq" d="M64 150 c-16 14 2 34 16 22 c14 -12 -6 -32 -22 -16 c-12 14 0 34 20 38"></path>
+</g>
+</svg>
