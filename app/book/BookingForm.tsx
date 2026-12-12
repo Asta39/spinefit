@@ -105,7 +105,7 @@ export function BookingForm() {
         </div>
       </form>
 
-      <aside className="tile book-aside" aria-label="Your booking">
+      <aside className="card book-aside" aria-label="Your booking">
         <div className="ill-box"><Loop name={loopFor[visit.id] ?? "stretch"} key={visit.id} eager /></div>
         <dl className="sum" aria-live="polite">
           <div><dt>Visit</dt><dd>{visit.name}</dd></div>

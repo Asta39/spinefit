@@ -60,7 +60,7 @@ export default function Home() {
               <p>{c.summary}</p>
             </Link>
           ))}
-          <Link href={`/conditions/${children.slug}`} className="tile tile-dark tile-text span-2">
+          <Link href={`/conditions/${children.slug}`} className="tile tile-text span-2">
             <h3 className="h-3">{children.nav}</h3>
             <p>{children.summary}</p>
           </Link>

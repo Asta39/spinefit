@@ -30,7 +30,7 @@ export default function Contact() {
           </div>
         </div>
         <div className="tile span-3" style={{ minHeight: 520 }}>
-          <iframe className="map" style={{ height: "100%", aspectRatio: "auto", borderRadius: 0 }} src={mapsEmbed} title="Map showing Spinefit at GNF Mall, Karen-Ngong Road" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <iframe className="map" style={{ height: "100%", aspectRatio: "auto" }} src={mapsEmbed} title="Map showing Spinefit at GNF Mall, Karen-Ngong Road" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </div>
     </section>

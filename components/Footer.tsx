@@ -40,10 +40,6 @@ export function Footer() {
           </div>
         </div>
       </footer>
-      <div className="mbar" role="region" aria-label="Book a visit">
-        <Btn href="/book">Book an assessment</Btn>
-        <Btn href={whatsappUrl()} variant="tinted" icon="chat">WhatsApp</Btn>
-      </div>
     </>
   );
 }
