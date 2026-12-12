@@ -34,4 +34,9 @@ const out = join(root, "public", "illustrations");
 mkdirSync(out, { recursive: true });
 const media = readdirSync(join(system, "illustrations")).filter((f) => /\.(mp4|jpg)$/.test(f));
 for (const f of media) cpSync(join(system, "illustrations", f), join(out, f));
+
+// The emoji-style icons for the home page facts row.
+const iconsOut = join(root, "public", "icons");
+mkdirSync(iconsOut, { recursive: true });
+for (const f of readdirSync(join(system, "icons")).filter((f) => f.endsWith(".png"))) cpSync(join(system, "icons", f), join(iconsOut, f));
 console.log(`Design system synced: ${themed.length + fixed.length} tokens, ${media.length} illustration files`);

@@ -16,6 +16,15 @@ const jsonLd = {
   address: { "@type": "PostalAddress", streetAddress: "GNF Mall, second floor, F 208, Karen-Ngong Road", addressLocality: "Nairobi", addressCountry: "KE" },
 };
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+const facts = [
+  { icon: "star", title: `${site.reviews.rating} on Google`, note: `From ${site.reviews.count} reviews` },
+  { icon: "building", title: "GNF Mall, Karen", note: "Second floor, unit F 208" },
+  { icon: "chat", title: "Replies in 15 minutes", note: "On WhatsApp, when open" },
+  { icon: "home", title: "Home visits", note: "From KES 4,500" },
+];
+
 export default function Home() {
   const [back, knee, surgery, stroke, children] = conditions;
   return (
@@ -35,10 +44,13 @@ export default function Home() {
           <Btn href={whatsappUrl()} variant="tinted" icon="chat">Chat on WhatsApp</Btn>
         </div>
         <ul className="hero-facts num">
-          <li>Rated {site.reviews.rating} from {site.reviews.count} Google reviews</li>
-          <li>{site.address.short}</li>
-          <li>Home visits from KES 4,500</li>
-          <li>Replies on WhatsApp in 15 minutes</li>
+          {facts.map((f) => (
+            <li key={f.icon}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${base}/icons/${f.icon}.png`} alt="" width={56} height={56} />
+              <p><strong>{f.title}</strong><span>{f.note}</span></p>
+            </li>
+          ))}
         </ul>
       </section>
 

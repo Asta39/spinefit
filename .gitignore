@@ -46,3 +46,4 @@ next-env.d.ts
 # taken from design-system/ by scripts/sync-system.mjs
 /app/styles/tokens.css
 /public/illustrations/
+/public/icons/
