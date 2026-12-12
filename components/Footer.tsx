@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { conditions, mapsUrl, site, whatsappUrl } from "@/lib/site";
-import { Btn } from "./Btn";
+import { conditions, mapsUrl, site } from "@/lib/site";
 
 export function Footer() {
   return (
