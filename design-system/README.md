@@ -63,8 +63,8 @@ The full copy, call-to-action and booking-flow rules are in the **Copy, CTAs and
 
 - Radii: `radius-sm` for badges, `radius-md` for fields and slots, `radius-lg` for cards, `radius-xl` for sheets, `radius-tile` for the website's two cards. **Every button is a pill** (`radius-pill`), as are segmented controls, chips and glass capsules.
 - **Few cards.** On the website, content sits straight on the white page, separated by space and hairlines. Only two things are cards: the dark price panel (solid `navy`, one per page at most) and the booking summary (a soft light from above, a white top edge and `shadow-tile`). Don't box sections, illustrations or lists. In Desk, cards stay flat with a `line` border.
-- Shadows: `shadow-gloss` on primary buttons, `shadow-tile` on the booking summary card, `shadow-sheet` for bottom sheets, `shadow-pop` for menus and toasts.
-- **Gloss, the way apple.com does it.** The website header is a floating pill of liquid glass (the open-source `liquid-glass-react`, MIT), and the phone menu is a full screen of frosted glass: `backdrop-filter: saturate(1.8) blur(28px)`. Buttons carry a lit top edge (`--gloss-fill` and `shadow-gloss`). Gradients are only ever light: top-lit fills and the sheen on one large number. No coloured gradient washes, no glow, no glass in Desk.
+- Shadows: none on buttons, `shadow-tile` on the booking summary card, `shadow-sheet` for bottom sheets, `shadow-pop` for menus and toasts.
+- **Gloss, the way apple.com does it.** The website header is a floating pill of liquid glass (the open-source `liquid-glass-react`, MIT), and the phone menu is a full screen of frosted glass: `backdrop-filter: saturate(1.8) blur(28px)`. **Buttons are matte:** one flat fill, no gradient, no gloss, no shadow. No coloured gradient washes, no glow, no glass in Desk.
 
 ## Controls and states
 
