@@ -6,13 +6,13 @@ import { Loop } from "@/components/Loop";
 import { conditions, site, visits, whatsappUrl, type Loop as LoopName } from "@/lib/site";
 
 const bookable = visits.filter((v) => v.bookable);
-const times = ["Morning", "Midday", "Afternoon", "Any time"];
 const loopFor: Record<string, LoopName> = { assessment: "stretch", "follow-up": "table", cupping: "table", home: "knee" };
 
 // Today's date in Nairobi, read on the client only so the server-rendered
 // page never shows a stale day.
 const noop = () => () => {};
 const nairobiToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
+const nairobiHour = () => Number(new Date().toLocaleTimeString("en-GB", { timeZone: "Africa/Nairobi", hour: "2-digit", hour12: false }).slice(0, 2));
 
 function nextDays(today: string) {
   const start = new Date(`${today}T12:00:00Z`);
@@ -20,6 +20,8 @@ function nextDays(today: string) {
     const d = new Date(start.getTime() + i * 86400000);
     return {
       id: d.toISOString().slice(0, 10),
+      open: site.open[d.getUTCDay()],
+      isToday: i === 0,
       weekday: i === 0 ? "Today" : d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }),
       date: d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }),
       long: d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }),
@@ -32,6 +34,7 @@ export function BookingForm() {
   const reason = conditions.find((c) => c.slug === reasonSlug);
   const today = useSyncExternalStore(noop, nairobiToday, () => null);
   const days = useMemo(() => (today ? nextDays(today) : []), [today]);
+  const hourNow = useSyncExternalStore(noop, nairobiHour, () => 0);
 
   const [visitId, setVisitId] = useState("assessment");
   const [dayId, setDayId] = useState<string | null>(null);
@@ -41,12 +44,20 @@ export function BookingForm() {
 
   const visit = bookable.find((v) => v.id === visitId) ?? bookable[0];
   const day = days.find((d) => d.id === dayId);
-  const when = day ? `${day.long}${time ? `, ${time.toLowerCase()}` : ""}` : null;
+  // One start time on each hour the clinic is open that day. Times already
+  // gone today are shown crossed out.
+  const slots = day
+    ? Array.from({ length: day.open[1] - day.open[0] }, (_, i) => {
+        const h = day.open[0] + i;
+        return { label: `${h}:00`, gone: day.isToday && h <= hourNow };
+      })
+    : [];
+  const when = day ? `${day.long}${time ? `, ${time}` : ""}` : null;
 
   const message = [
     "Hello Spinefit, I'd like to book a visit.",
     `Visit: ${visit.name} (${visit.price})`,
-    when ? `Preferred time: ${when}` : "Preferred time: the next time you have",
+    when ? `Requested time: ${when}` : "Requested time: the next time you have",
     name.trim() && `Name: ${name.trim()}`,
     note.trim() && `About: ${note.trim()}`,
   ].filter(Boolean).join("\n");
@@ -73,19 +84,26 @@ export function BookingForm() {
         </div>
 
         <div className="book-q">
-          <h2 className="h-3">When suits you? <span>We&rsquo;ll offer the closest open time.</span></h2>
-          <div className="chips" role="group" aria-label="Preferred day">
-            {days.map((d) => (
-              <button key={d.id} type="button" className="chip day" aria-pressed={d.id === dayId} onClick={() => setDayId(d.id === dayId ? null : d.id)}>
-                <small>{d.weekday}</small>
-                <span className="num">{d.date}</span>
-              </button>
-            ))}
-          </div>
-          <div className="chips" role="group" aria-label="Preferred time of day">
-            {times.map((t) => (
-              <button key={t} type="button" className="chip" aria-pressed={t === time} onClick={() => setTime(t === time ? null : t)}>{t}</button>
-            ))}
+          <h2 className="h-3">Pick a day and a time. <span>We confirm it on WhatsApp.</span></h2>
+          <div className="sf-slots">
+            <div className="sf-days" role="group" aria-label="Day">
+              {days.map((d) => (
+                <button key={d.id} type="button" className={`sf-day${d.id === dayId ? " is-on" : ""}`} aria-pressed={d.id === dayId} onClick={() => { setDayId(d.id === dayId ? null : d.id); setTime(null); }}>
+                  <span className="sf-day-name">{d.weekday}</span>
+                  <span className="sf-day-num">{d.date}</span>
+                </button>
+              ))}
+            </div>
+            {day ? (
+              <div className="sf-slot-grid" role="group" aria-label={`Times on ${day.long}`}>
+                {slots.map((t) => (
+                  <button key={t.label} type="button" className={`sf-slot${t.label === time ? " is-on" : ""}`} aria-pressed={t.label === time} disabled={t.gone} onClick={() => setTime(t.label === time ? null : t.label)}>{t.label}</button>
+                ))}
+              </div>
+            ) : (
+              <p className="sf-slot-empty">Choose a day to see its times, or skip this and we will offer the next time we have.</p>
+            )}
+            {day && <p className="fine" style={{ marginTop: 16 }}>These are our opening hours for {day.weekday === "Today" ? "today" : day.long.split(" ")[0]}, not a live diary. If your time is taken, we will offer the closest one.</p>}
           </div>
         </div>
 

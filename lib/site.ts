@@ -14,10 +14,16 @@ export const site = {
     short: "Second floor, GNF Mall",
   },
   mapsQuery: "Spinefit Physiotherapy GNF Mall Karen Ngong Road Nairobi",
+  // Monday to Saturday hours are taken from the clinic's Google listing and
+  // still need the owner's confirmation. Google lists Sunday as closed.
   hours: {
-    weekdays: null as string | null, // e.g. "8:00 to 18:00"
+    monFri: "8:00 to 17:00",
+    saturday: "9:00 to 16:00",
     sunday: "9:00 to 15:00, by booking only",
   },
+  // Opening and closing hour for each day, Sunday first. The booking form
+  // offers a start time on each hour in between.
+  open: [[9, 15], [8, 17], [8, 17], [8, 17], [8, 17], [8, 17], [9, 16]] as [number, number][],
   parking: null as string | null,
   reviews: {
     rating: "5.0",
@@ -36,14 +42,14 @@ export function whatsappUrl(message = "Hello Spinefit, I'd like to book a physio
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export type Visit = { id: string; name: string; note?: string; price: string; bookable: boolean };
+export type Visit = { id: string; name: string; note?: string; price: string; bookable: boolean; about: string };
 
 export const visits: Visit[] = [
-  { id: "assessment", name: "Assessment and first treatment", note: "Where every new patient starts", price: "KES 3,500", bookable: true },
-  { id: "follow-up", name: "Follow-up session", note: "For people already in treatment", price: "KES 3,500", bookable: true },
-  { id: "cupping", name: "Dry cupping", price: "KES 2,500", bookable: true },
-  { id: "home", name: "Home visit", note: "Your physio comes to you", price: "from KES 4,500", bookable: true },
-  { id: "chest", name: "Chest physiotherapy", note: "Needs a doctor's referral", price: "KES 3,000", bookable: false },
+  { id: "assessment", name: "Assessment and first treatment", note: "Where every new patient starts", price: "KES 3,500", bookable: true, about: "Where every new patient starts. Your physiotherapist asks about the problem, examines how you move and gives your first treatment in the same visit. Traction is included when they recommend it." },
+  { id: "follow-up", name: "Follow-up session", note: "For people already in treatment", price: "KES 3,500", bookable: true, about: "For people already in treatment at Spinefit. Each visit continues your plan and moves it on as you improve." },
+  { id: "cupping", name: "Dry cupping", price: "KES 2,500", bookable: true, about: "Cups are placed on the skin to create gentle suction over tight or sore muscles. It can leave round marks that fade over several days. Ask your physiotherapist whether it suits you." },
+  { id: "home", name: "Home visit", note: "Your physio comes to you", price: "from KES 4,500", bookable: true, about: "Your physiotherapist comes to you, for people who cannot travel easily: after an operation, after a stroke, or with a young child. The price depends on where you live." },
+  { id: "chest", name: "Chest physiotherapy", note: "Needs a doctor's referral", price: "KES 3,000", bookable: false, about: "Breathing exercises and techniques that help clear the chest. Because it is given alongside medical care, it needs a referral from your doctor." },
 ];
 
 export type Loop = "stretch" | "table" | "knee" | "desk" | "surgery" | "stroke" | "child" | "message" | "plan";

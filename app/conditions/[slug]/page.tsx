@@ -1,3 +1,5 @@
+import { Faq } from "@/components/Faq";
+import { conditionDetail } from "@/lib/conditionDetail";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,6 +33,7 @@ async function Condition({ params }: Pick<PageProps<"/conditions/[slug]">, "para
   const c = conditions.find((x) => x.slug === slug);
   if (!c) notFound();
   const others = conditions.filter((x) => x.slug !== c.slug);
+  const d = conditionDetail[c.slug];
 
   return (
     <>
@@ -59,6 +62,37 @@ async function Condition({ params }: Pick<PageProps<"/conditions/[slug]">, "para
             <p className="small">You get your first treatment at the same visit, and a plan you agree together. <Link className="link" href="/first-visit">See what a first visit is like</Link>.</p>
           </div>
         </div>
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head">
+          <h2 className="h-2">What treatment may involve.</h2>
+          <p className="lead">Your plan depends on what the assessment finds. It usually draws on these.</p>
+        </div>
+        <ol className="treat">
+          {d.treatment.map((t, i) => (
+            <li key={t.title}><span className="how-n num">{i + 1}</span><h3 className="h-4">{t.title}</h3><p>{t.body}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="wrap section">
+        <div className="grid">
+          <div className="tile pad span-3">
+            <h2 className="h-3">What you can do in the meantime</h2>
+            <ul className="checks">{d.home.map((h) => <li key={h}>{h}</li>)}</ul>
+          </div>
+          <div className="tile pad span-3 urgent">
+            <h2 className="h-3">When to see a doctor first</h2>
+            <p className="muted">{d.urgent.lead}</p>
+            <ul className="checks">{d.urgent.signs.map((h) => <li key={h}>{h}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head"><h2 className="h-2">Questions about {c.nav.toLowerCase().replace("children's", "children\u2019s")}.</h2></div>
+        <div className="faq-wrap"><Faq items={d.faqs} /></div>
       </section>
 
       <section className="wrap section">

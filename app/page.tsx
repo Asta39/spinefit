@@ -138,7 +138,8 @@ export default function Home() {
             <h2 className="h-2">Find us.</h2>
             <p className="lead">{site.address.line1}.<br />{site.address.line2}.</p>
             <dl className="find-facts num">
-              {site.hours.weekdays && (<div><dt>Monday to Saturday</dt><dd>{site.hours.weekdays}</dd></div>)}
+              <div><dt>Monday to Friday</dt><dd>{site.hours.monFri}</dd></div>
+              <div><dt>Saturday</dt><dd>{site.hours.saturday}</dd></div>
               <div><dt>Sunday</dt><dd>{site.hours.sunday}</dd></div>
               {site.parking && (<div><dt>Parking</dt><dd>{site.parking}</dd></div>)}
               <div><dt>Phone</dt><dd><a className="link" href={site.phoneHref}>{site.phoneDisplay}</a></dd></div>

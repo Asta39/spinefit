@@ -16,7 +16,8 @@ export default function Contact() {
             <h1 className="h-1">Find us.</h1>
             <p className="lead">{site.address.line1}.<br />{site.address.line2}.</p>
             <dl className="facts">
-              {site.hours.weekdays && (<><dt>Monday to Saturday</dt><dd>{site.hours.weekdays}</dd></>)}
+              <dt>Monday to Friday</dt><dd>{site.hours.monFri}</dd>
+              <dt>Saturday</dt><dd>{site.hours.saturday}</dd>
               <dt>Sunday</dt><dd>{site.hours.sunday}</dd>
               {site.parking && (<><dt>Parking</dt><dd>{site.parking}</dd></>)}
               <dt>Phone</dt><dd><a className="link" href={site.phoneHref}>{site.phoneDisplay}</a></dd>
