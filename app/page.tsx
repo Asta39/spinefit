@@ -4,7 +4,7 @@ import { Closing } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
 import { Loop } from "@/components/Loop";
 import { PricePanel } from "@/components/PricePanel";
-import { conditions, faqs, mapsEmbed, mapsUrl, site, visits, whatsappUrl } from "@/lib/site";
+import { conditions, faqs, mapsEmbed, mapsUrl, site, visits, whatsappUrl, type Loop as LoopName } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -23,6 +23,12 @@ const facts = [
   { icon: "building", title: "GNF Mall, Karen", note: "Second floor, unit F 208" },
   { icon: "chat", title: "Replies in 15 minutes", note: "On WhatsApp, when open" },
   { icon: "home", title: "Home visits", note: "From KES 4,500" },
+];
+
+const how: { loop: LoopName; title: string; body: string }[] = [
+  { loop: "message", title: "Message us", body: "Book online or tell us what hurts on WhatsApp. We confirm your time there." },
+  { loop: "table", title: "Assessed and treated", body: "One visit covers a full assessment and your first treatment." },
+  { loop: "plan", title: "Leave with a plan", body: "You know what is going on, what to do at home and when to come back." },
 ];
 
 export default function Home() {
@@ -79,26 +85,51 @@ export default function Home() {
       </section>
 
       <section className="wrap section">
-        <div className="tile split">
-          <div>
-            <h2 className="h-2">Your first visit, start to finish.</h2>
-            <ol className="steps">
-              <li><span className="n">1</span><div><p className="h-4">Pick a time</p><p className="small">Online, on WhatsApp or by phone. About 30 seconds.</p></div></li>
-              <li><span className="n">2</span><div><p className="h-4">Tell us what hurts</p><p className="small">Your physio asks about the pain and what your days ask of your body.</p></div></li>
-              <li><span className="n">3</span><div><p className="h-4">Show how you move</p><p className="small">They look for what may be causing it.</p></div></li>
-              <li><span className="n">4</span><div><p className="h-4">Start treatment</p><p className="small">Your first treatment the same day, and a plan you agree together.</p></div></li>
-            </ol>
-            <div className="actions">
-              <Btn href="/book">Book an assessment</Btn>
-              <Btn href="/first-visit" variant="plain">What to expect</Btn>
-            </div>
-          </div>
-          <div className="split-ill"><Loop name="table" /></div>
+        <div className="section-head">
+          <h2 className="h-2">How it works.</h2>
+          <p className="lead">Three steps, and the first one takes a minute.</p>
+        </div>
+        <ol className="how">
+          {how.map((h, i) => (
+            <li key={h.loop}>
+              <div className="ill-box"><Loop name={h.loop} /></div>
+              <span className="how-n num">{i + 1}</span>
+              <h3 className="h-3">{h.title}</h3>
+              <p>{h.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="actions center" style={{ marginTop: 40 }}>
+          <Btn href="/book">Book an assessment</Btn>
+          <Btn href="/first-visit" variant="plain">What to expect</Btn>
         </div>
       </section>
 
       <section className="wrap section">
         <PricePanel />
+      </section>
+
+      <section className="wrap section">
+        <div className="reviews">
+          <p className="reviews-stars" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map((n) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={n} src={`${base}/icons/star.png`} alt="" width={40} height={40} />
+            ))}
+          </p>
+          <h2 className="reviews-score num"><span>{site.reviews.rating}</span> out of 5 on Google.</h2>
+          <p className="lead">From {site.reviews.count} people who have been treated here.</p>
+          {site.reviews.quotes.length > 0 && (
+            <ul className="reviews-quotes">
+              {site.reviews.quotes.map((q) => (
+                <li key={q.name}><blockquote>{q.text}</blockquote><p className="small">{q.name}, on Google</p></li>
+              ))}
+            </ul>
+          )}
+          <div className="actions center">
+            <Btn href={mapsUrl} variant="tinted">Read the reviews on Google</Btn>
+          </div>
+        </div>
       </section>
 
       <section className="wrap section">
@@ -131,6 +162,13 @@ export default function Home() {
           <Faq items={faqs} />
           <p className="faq-more">Something else? <a className="link" href={whatsappUrl("Hello Spinefit, I have a question before I book.")} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>.</p>
         </div>
+      </section>
+
+      <section className="wrap section">
+        <Link href="/for-doctors" className="doctors">
+          <p><strong>Referring a patient?</strong> <span>What we treat, what to send and how your patient books.</span></p>
+          <span className="pill-link">For doctors</span>
+        </Link>
       </section>
 
       <Closing />

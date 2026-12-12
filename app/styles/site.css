@@ -120,6 +120,25 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .facts dt { font-size: 15px; line-height: 22px; color: var(--ink-secondary); }
 .facts dd { font-size: 16px; line-height: 22px; }
 .map { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 24px; margin-top: auto; background: #e8e8ed; }
+/* How it works: three steps, each under its own loop. */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; counter-reset: how; }
+.how li { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.how .ill-box { width: 260px; max-width: 100%; aspect-ratio: 1; display: grid; place-items: center; }
+.how-n { display: grid; place-items: center; width: 36px; height: 36px; margin: 8px 0 4px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 16px; font-weight: 600; }
+.how p { max-width: 32ch; color: var(--ink-secondary); }
+/* Reviews: the score, stated large. Quotes appear once real ones are added. */
+.reviews { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 72px 0; border-block: 1px solid rgba(0,0,0,0.1); text-align: center; }
+.reviews-stars { display: flex; gap: 6px; } .reviews-stars img { width: 40px; height: 40px; filter: drop-shadow(0 4px 6px rgba(11,31,75,0.14)); }
+.reviews-score { font-size: clamp(30px, 3.9vw, 56px); line-height: 1.07; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.reviews-score span { color: var(--clinical); }
+.reviews .actions { margin-top: 8px; }
+.reviews-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; width: 100%; margin: 24px 0 8px; text-align: left; }
+.reviews-quotes blockquote { font-size: 20px; line-height: 28px; color: var(--ink); margin-bottom: 12px; }
+/* For doctors: one quiet row. */
+.doctors { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0; border-block: 1px solid rgba(0,0,0,0.1); text-decoration: none; color: inherit; }
+.doctors p { font-size: 20px; line-height: 28px; } .doctors strong { font-weight: 600; color: var(--ink); } .doctors p span { color: var(--ink-secondary); }
+.doctors .pill-link { margin-top: 0; flex: none; }
+@media (hover: hover) and (pointer: fine) { .doctors:hover .pill-link { background: var(--action-tint); } }
 .find { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: stretch; }
 .find-text { display: flex; flex-direction: column; gap: 24px; padding: 8px 0; }
 .find-facts { display: flex; flex-direction: column; margin-top: 8px; }
@@ -209,6 +228,9 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
   .hero-facts strong { font-size: 15px; line-height: 20px; } .hero-facts span { font-size: 13px; line-height: 18px; }
   .tile-feature .ill-box { width: 300px; margin-top: 8px; }
   .split, .page-hero, .book, .find { grid-template-columns: minmax(0, 1fr); }
+  .how { grid-template-columns: minmax(0, 1fr); gap: 40px; } .how .ill-box { width: 220px; }
+  .reviews { padding: 48px 0; } .reviews-stars img { width: 32px; height: 32px; }
+  .doctors { flex-direction: column; align-items: flex-start; gap: 16px; } .doctors p { font-size: 18px; line-height: 26px; } .doctors p span { display: block; }
   .find { gap: 32px; } .map.find-map { min-height: 0; height: auto; aspect-ratio: 4 / 3; border-radius: 28px; } .find-facts div { grid-template-columns: 120px minmax(0, 1fr); }
   .faq summary { padding: 20px 0; } .faq details p { padding-right: 0; }
   .price-stage { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 56px 24px 24px; border-radius: 32px; } .price-stage.solo { padding-bottom: 56px; } .price-big { font-size: clamp(72px, 24vw, 120px); } .price-list { padding: 24px 20px 8px; border-radius: 24px; }

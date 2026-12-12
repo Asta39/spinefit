@@ -19,7 +19,13 @@ export const site = {
     sunday: "9:00 to 15:00, by booking only",
   },
   parking: null as string | null,
-  reviews: { rating: "5.0", count: 14 },
+  reviews: {
+    rating: "5.0",
+    count: 14,
+    // Paste real Google reviews here, word for word and with the reviewer's
+    // permission. The home page shows them as soon as this list has any.
+    quotes: [] as { name: string; text: string }[],
+  },
   replyPromise: "We reply on WhatsApp within 15 minutes during opening hours",
 };
 
@@ -40,7 +46,7 @@ export const visits: Visit[] = [
   { id: "chest", name: "Chest physiotherapy", note: "Needs a doctor's referral", price: "KES 3,000", bookable: false },
 ];
 
-export type Loop = "stretch" | "table" | "knee" | "desk" | "surgery" | "stroke" | "child";
+export type Loop = "stretch" | "table" | "knee" | "desk" | "surgery" | "stroke" | "child" | "message" | "plan";
 
 export const loops: Record<Loop, { alt: string; ratio: string }> = {
   stretch: { alt: "A person stretching with both arms overhead, swaying slowly", ratio: "1 / 1" },
@@ -50,6 +56,8 @@ export const loops: Record<Loop, { alt: string; ratio: string }> = {
   surgery: { alt: "A man on two crutches with a knee brace, gently bending and lifting his knee", ratio: "1 / 1" },
   stroke: { alt: "An older man with a walking stick practising a step while a physiotherapist supports his arm and back", ratio: "1 / 1" },
   child: { alt: "A physiotherapist kneeling and holding a toddler's hands as the child practises a step", ratio: "1 / 1" },
+  message: { alt: "A woman tapping a message on her phone, a speech bubble beside it", ratio: "1 / 1" },
+  plan: { alt: "A man walking with a sports bag, glancing at a sheet of paper in his hand", ratio: "1 / 1" },
 };
 
 export type Condition = {

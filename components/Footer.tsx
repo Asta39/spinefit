@@ -29,6 +29,7 @@ export function Footer() {
               <ul>
                 <li><Link href="/contact">Find us</Link></li>
                 <li><a href={mapsUrl} target="_blank" rel="noopener noreferrer">Google reviews</a></li>
+                <li><Link href="/for-doctors">For doctors</Link></li>
                 <li><Link href="/privacy">Privacy</Link></li>
               </ul>
             </div>
