@@ -33,11 +33,13 @@ export default function Home() {
         </div>
         <div className="tile stage">
           <div className="stage-ill"><Loop name="stretch" eager /></div>
-          <span className="cap keep num" style={{ left: "12%", top: "22%" }}>Rated {site.reviews.rating} from {site.reviews.count} Google reviews</span>
-          <span className="cap" style={{ right: "11%", top: "34%" }}>{site.address.short}</span>
-          <span className="cap" style={{ left: "16%", bottom: "20%" }}>Home visits from KES 4,500</span>
-          <span className="cap" style={{ right: "13%", bottom: "14%" }}>Replies on WhatsApp in 15 minutes</span>
         </div>
+        <ul className="hero-facts num">
+          <li>Rated {site.reviews.rating} from {site.reviews.count} Google reviews</li>
+          <li>{site.address.short}</li>
+          <li>Home visits from KES 4,500</li>
+          <li>Replies on WhatsApp in 15 minutes</li>
+        </ul>
       </section>
 
       <section id="conditions" className="wrap section">

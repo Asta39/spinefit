@@ -61,9 +61,9 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .span-2 { grid-column: span 2; } .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; }
 .stage { width: 100%; height: 620px; margin-top: 16px; }
 .stage-ill { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 600px; height: 600px; }
-.cap { position: absolute; display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; background: rgba(255,255,255,0.62); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,0.6), 0 1px 1px rgba(0,0,0,0.06), 0 14px 28px -12px rgba(11,31,75,0.35); animation: float 7s ease-in-out infinite; }
-.cap:nth-of-type(even) { animation-duration: 9s; animation-delay: -3s; }
-@keyframes float { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+.hero-facts { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.1); font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink-secondary); }
+.hero-facts li { padding: 4px 24px; }
+.hero-facts li + li { border-left: 1px solid rgba(0,0,0,0.14); }
 .tile-feature { align-items: center; text-align: center; }
 .tile-feature p { margin-top: 8px; max-width: 420px; color: var(--ink-secondary); }
 .tile-feature .ill-box { width: 380px; max-width: 100%; aspect-ratio: 1; margin-top: 16px; }
@@ -145,7 +145,7 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
   .grid { grid-template-columns: minmax(0, 1fr); } .grid > * { grid-column: auto; }
   .grid { gap: 48px; }
   .stage { height: 380px; margin-top: 0; } .stage-ill { width: 360px; height: 360px; max-width: 100%; }
-  .cap { display: none; } .cap.keep { display: inline-flex; left: 12px !important; top: 16px !important; height: 36px; font-size: 13px; padding: 0 14px; }
+  .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; text-align: left; font-size: 14px; } .hero-facts li { padding: 0; } .hero-facts li + li { border-left: 0; }
   .tile-feature .ill-box { width: 300px; margin-top: 8px; }
   .split, .page-hero, .book { grid-template-columns: minmax(0, 1fr); }
   .price-stage { padding: 64px 20px 32px; border-radius: 32px; } .price-glass { padding: 12px 16px; }
@@ -157,5 +157,4 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cap { animation: none; }
 }
