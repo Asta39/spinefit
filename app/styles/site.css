@@ -103,12 +103,25 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .facts dt { font-size: 15px; line-height: 22px; color: var(--ink-secondary); }
 .facts dd { font-size: 16px; line-height: 22px; }
 .map { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 24px; margin-top: auto; background: #e8e8ed; }
-.faq details { border-top: 1px solid rgba(0,0,0,0.1); padding: 20px 0; }
-.faq summary { font-size: 20px; line-height: 26px; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.find { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: stretch; }
+.find-text { display: flex; flex-direction: column; gap: 24px; padding: 8px 0; }
+.find-facts { display: flex; flex-direction: column; margin-top: 8px; }
+.find-facts div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid rgba(0,0,0,0.1); }
+.find-facts div:last-child { border-bottom: 1px solid rgba(0,0,0,0.1); }
+.find-facts dt { color: var(--ink-secondary); } .find-facts dd { font-weight: 500; }
+.find-text .actions { margin-top: auto; padding-top: 8px; }
+.map.find-map { aspect-ratio: auto; height: 100%; min-height: 540px; margin: 0; border-radius: 36px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 40px 60px -45px rgba(11,31,75,0.35); }
+.faq-wrap { max-width: 880px; margin: 0 auto; }
+.faq details { border-top: 1px solid rgba(0,0,0,0.1); }
+.faq details:last-child { border-bottom: 1px solid rgba(0,0,0,0.1); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-weight: 400; color: var(--ink-secondary); transition: transform 200ms ease-out; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { margin-top: 12px; color: var(--ink-secondary); max-width: 60ch; }
+/* A plus in a soft circle that turns into a cross when the answer is open. */
+.faq summary::after { content: ""; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-sunken) linear-gradient(var(--ink), var(--ink)) center / 14px 1.5px no-repeat; background-image: linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)); background-size: 14px 1.5px, 1.5px 14px; background-position: center, center; background-repeat: no-repeat; transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease-out; }
+.faq details[open] summary::after { transform: rotate(45deg); background-color: var(--action-tint); }
+@media (hover: hover) and (pointer: fine) { .faq summary:hover::after { background-color: var(--action-tint); } }
+.faq details p { padding: 0 60px 28px 0; color: var(--ink-secondary); max-width: 68ch; }
+.faq-more { margin-top: 32px; text-align: center; color: var(--ink-secondary); }
 .closing { padding-block: 96px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 .footer { background: var(--surface-sunken); padding: 72px 0 0; overflow: hidden; }
 .footer .wrap { container-type: inline-size; }
@@ -170,7 +183,9 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
   .stage { height: 380px; margin-top: 0; } .stage-ill { width: 360px; height: 360px; max-width: 100%; }
   .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; text-align: left; font-size: 14px; } .hero-facts li { padding: 0; } .hero-facts li + li { border-left: 0; }
   .tile-feature .ill-box { width: 300px; margin-top: 8px; }
-  .split, .page-hero, .book { grid-template-columns: minmax(0, 1fr); }
+  .split, .page-hero, .book, .find { grid-template-columns: minmax(0, 1fr); }
+  .find { gap: 32px; } .map.find-map { min-height: 0; height: auto; aspect-ratio: 4 / 3; border-radius: 28px; } .find-facts div { grid-template-columns: 120px minmax(0, 1fr); }
+  .faq summary { padding: 20px 0; } .faq details p { padding-right: 0; }
   .price-stage { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 56px 24px 24px; border-radius: 32px; } .price-stage.solo { padding-bottom: 56px; } .price-big { font-size: clamp(72px, 24vw, 120px); } .price-list { padding: 24px 20px 8px; border-radius: 24px; }
   .page-hero { padding-top: 40px; gap: 24px; } .page-hero-ill { max-width: 420px; }
   .book { gap: 0; padding-bottom: 64px; } .book-aside { position: static; margin-top: 8px; }
@@ -180,4 +195,5 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .faq summary::after { transition: none; }
 }

@@ -90,23 +90,34 @@ export default function Home() {
       </section>
 
       <section className="wrap section">
-        <div className="grid">
-          <div className="tile pad span-3">
-            <h2 className="h-3" style={{ fontSize: "clamp(28px, 3vw, 40px)" }}>Find us.</h2>
-            <p>{site.address.line1}.<br />{site.address.line2}.</p>
-            <dl className="facts">
-              {site.hours.weekdays && (<><dt>Monday to Saturday</dt><dd>{site.hours.weekdays}</dd></>)}
-              <dt>Sunday</dt><dd>{site.hours.sunday}</dd>
-              {site.parking && (<><dt>Parking</dt><dd>{site.parking}</dd></>)}
-              <dt>Phone</dt><dd><a className="link" href={site.phoneHref}>{site.phoneDisplay}</a></dd>
-              <dt>Reviews</dt><dd><a className="link" href={mapsUrl} target="_blank" rel="noopener noreferrer">{site.reviews.rating} from {site.reviews.count} on Google</a></dd>
+        <div className="find">
+          <div className="find-text">
+            <h2 className="h-2">Find us.</h2>
+            <p className="lead">{site.address.line1}.<br />{site.address.line2}.</p>
+            <dl className="find-facts num">
+              {site.hours.weekdays && (<div><dt>Monday to Saturday</dt><dd>{site.hours.weekdays}</dd></div>)}
+              <div><dt>Sunday</dt><dd>{site.hours.sunday}</dd></div>
+              {site.parking && (<div><dt>Parking</dt><dd>{site.parking}</dd></div>)}
+              <div><dt>Phone</dt><dd><a className="link" href={site.phoneHref}>{site.phoneDisplay}</a></dd></div>
+              <div><dt>Reviews</dt><dd><a className="link" href={mapsUrl} target="_blank" rel="noopener noreferrer">{site.reviews.rating} from {site.reviews.count} on Google</a></dd></div>
             </dl>
-            <iframe className="map" src={mapsEmbed} title="Map showing Spinefit at GNF Mall, Karen-Ngong Road" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <div className="actions">
+              <Btn href={mapsUrl}>Get directions</Btn>
+              <Btn href={site.phoneHref} variant="tinted" icon="phone">Call the clinic</Btn>
+            </div>
           </div>
-          <div className="tile pad span-3">
-            <h2 className="h-3" style={{ fontSize: "clamp(28px, 3vw, 40px)" }}>Questions.</h2>
-            <Faq items={faqs} />
-          </div>
+          <iframe className="map find-map" src={mapsEmbed} title="Map showing Spinefit at GNF Mall, Karen-Ngong Road" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head">
+          <h2 className="h-2">Questions.</h2>
+          <p className="lead">What people ask before a first visit.</p>
+        </div>
+        <div className="faq-wrap">
+          <Faq items={faqs} />
+          <p className="faq-more">Something else? <a className="link" href={whatsappUrl("Hello Spinefit, I have a question before I book.")} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>.</p>
         </div>
       </section>
 
