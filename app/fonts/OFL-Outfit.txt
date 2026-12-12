@@ -1,8 +1,0 @@
-Outfit (Outfit-Variable.woff2)
-Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-The license is available with a FAQ at https://openfontlicense.org (formerly https://scripts.sil.org/OFL).
-
-The woff2 file here is a lossless format conversion of Outfit-Variable.ttf (version 1.100).
-When the font ships with the website or Desk, put the full OFL text from the Outfit-Fonts repository beside it.

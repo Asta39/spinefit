@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "sync": "node scripts/sync-system.mjs",
+    "predev": "npm run sync",
+    "prebuild": "npm run sync",
+    "prebuild:pages": "npm run sync",
     "dev": "next dev",
     "build": "next build",
     "build:pages": "GITHUB_PAGES=1 next build && node scripts/build-system.mjs out/system && touch out/.nojekyll",

@@ -16,7 +16,7 @@ npm run dev
 - `lib/site.ts`: every clinic fact (phone, address, hours, prices, conditions, FAQs). Change facts here only.
 - `app/`: one folder per page. `app/book/BookingForm.tsx` is the booking form.
 - `components/`: header, footer, buttons, price table, FAQ, and `Loop` (the looping illustrations).
-- `app/styles/tokens.css` and `components.css`: generated from the Spinefit design system in `../spinefit-design-system`. `site.css` is this site's own layout.
+- `app/styles/tokens.css` is generated from `design-system/tokens.json`; component styles come from `design-system/components/bundle.css`. `site.css` is this site's own layout.
 - `public/illustrations/`: the illustration loops and their still posters.
 
 ## Before launch
@@ -32,3 +32,7 @@ Every push to `main` publishes a preview:
 - Design system: https://asta39.github.io/spinefit/system/
 
 `npm run build:pages` makes the same static copy locally in `out/`. The preview is hidden from search engines. The `design-system/` folder is the design system's source: brand book, tokens, components and illustrations. `scripts/build-system.mjs` builds its page from that source on every deploy, so editing the source and pushing updates the page.
+
+## Design system
+
+The site takes its tokens, component styles, font and illustrations straight from `design-system/`. `npm run sync` (run automatically before `dev` and `build`) writes `app/styles/tokens.css` and `public/illustrations/` from it; both are generated and not committed.

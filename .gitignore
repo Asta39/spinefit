@@ -42,3 +42,7 @@ next-env.d.ts
 
 # local tooling
 /.claude/
+
+# taken from design-system/ by scripts/sync-system.mjs
+/app/styles/tokens.css
+/public/illustrations/

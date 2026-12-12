@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const outfit = localFont({ src: "./fonts/Outfit-Variable.woff2", variable: "--font-outfit", weight: "100 900", display: "swap" });
+const outfit = localFont({ src: "../design-system/fonts/Outfit-Variable.woff2", variable: "--font-outfit", weight: "100 900", display: "swap" });
 
 // The site stays hidden from search engines until SITE_LIVE=1 is set at build time.
 const live = process.env.SITE_LIVE === "1";
