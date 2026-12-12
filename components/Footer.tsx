@@ -21,6 +21,8 @@ export function Footer() {
               <ul>
                 <li><Link href="/first-visit">Your first visit</Link></li>
                 <li><Link href="/prices">Prices</Link></li>
+                <li><Link href="/treatments/dry-cupping">Dry cupping</Link></li>
+                <li><Link href="/treatments/chest-physiotherapy">Chest physiotherapy</Link></li>
                 <li><Link href="/book">Book a visit</Link></li>
               </ul>
             </div>

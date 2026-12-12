@@ -52,7 +52,7 @@ export const visits: Visit[] = [
   { id: "chest", name: "Chest physiotherapy", note: "Needs a doctor's referral", price: "KES 3,000", bookable: false, about: "Breathing exercises and techniques that help clear the chest. Because it is given alongside medical care, it needs a referral from your doctor." },
 ];
 
-export type Loop = "stretch" | "table" | "knee" | "desk" | "surgery" | "stroke" | "child" | "message" | "plan";
+export type Loop = "stretch" | "table" | "knee" | "desk" | "surgery" | "stroke" | "child" | "message" | "plan" | "chest" | "cupping";
 
 export const loops: Record<Loop, { alt: string; ratio: string }> = {
   stretch: { alt: "A person stretching with both arms overhead, swaying slowly", ratio: "1 / 1" },
@@ -64,6 +64,8 @@ export const loops: Record<Loop, { alt: string; ratio: string }> = {
   child: { alt: "A physiotherapist kneeling and holding a toddler's hands as the child practises a step", ratio: "1 / 1" },
   message: { alt: "A woman tapping a message on her phone, a speech bubble beside it", ratio: "1 / 1" },
   plan: { alt: "A man walking with a sports bag, glancing at a sheet of paper in his hand", ratio: "1 / 1" },
+  chest: { alt: "A seated patient breathing slowly while a physiotherapist rests both hands on her upper back", ratio: "1 / 1" },
+  cupping: { alt: "A patient lying face down with cups on her upper back while a physiotherapist places another", ratio: "1 / 1" },
 };
 
 export type Condition = {

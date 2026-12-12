@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Btn } from "@/components/Btn";
 import { Closing } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
   title: "Prices",
   description: "Physiotherapy prices at Spinefit, Karen. Assessment and first treatment KES 3,500, follow-up KES 3,500, dry cupping KES 2,500, home visits from KES 4,500.",
 };
+
+const pages: Record<string, string> = { cupping: "/treatments/dry-cupping", chest: "/treatments/chest-physiotherapy", };
 
 const priceFaqs = [
   { q: "Is the assessment charged separately from treatment?", a: `No. ${visits[0].price} covers the full assessment and your first treatment in one visit.` },
@@ -49,7 +52,10 @@ export default function Prices() {
           {visits.map((v) => (
             <div key={v.id}>
               <dt><span className="h-4">{v.name}</span><span className="num">{v.price}</span></dt>
-              <dd>{v.about}</dd>
+              <dd>
+                {v.about}
+                {pages[v.id] && <> <Link className="link" href={pages[v.id]}>Read more about {v.name.toLowerCase()}</Link>.</>}
+              </dd>
             </div>
           ))}
         </dl>
