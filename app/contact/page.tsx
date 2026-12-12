@@ -4,7 +4,7 @@ import { mapsEmbed, mapsUrl, site, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Find us",
-  description: "Spinefit physiotherapy is on the second floor of GNF Mall, unit F 208, Karen-Ngong Road, Nairobi. Call, WhatsApp or get directions.",
+  description: "Spinefit physiotherapy is on the second floor of GNF Mall, unit F 205, Karen-Ngong Road, Nairobi. Call, WhatsApp or get directions.",
 };
 
 export default function Contact() {

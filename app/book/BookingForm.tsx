@@ -128,7 +128,7 @@ export function BookingForm() {
         <dl className="sum" aria-live="polite">
           <div><dt>Visit</dt><dd>{visit.name}</dd></div>
           <div><dt>When</dt><dd>{when ?? "Next available"}</dd></div>
-          <div><dt>Where</dt><dd>{visit.id === "home" ? "Your home" : "GNF Mall, F 208"}</dd></div>
+          <div><dt>Where</dt><dd>{visit.id === "home" ? "Your home" : "GNF Mall, F 205"}</dd></div>
           <div className="total"><dt className="h-4">Price</dt><dd>{visit.price}</dd></div>
         </dl>
         <a className="sf-btn sf-btn-primary sf-btn-lg sf-btn-full" href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>

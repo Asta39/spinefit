@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const steps = [
   { when: "Before you come", title: "Pick a time", body: "Book online, on WhatsApp or by phone. We confirm your time on WhatsApp." },
-  { when: "When you arrive", title: "Come up to the second floor", body: `We are in unit F 208 at GNF Mall, on Karen-Ngong Road.${site.parking ? ` ${site.parking}` : ""}` },
+  { when: "When you arrive", title: "Come up to the second floor", body: `We are in unit F 205 at GNF Mall, on Karen-Ngong Road.${site.parking ? ` ${site.parking}` : ""}` },
   { when: "First", title: "Tell us what hurts", body: "Your physiotherapist asks when it started, what makes it better or worse, and what your work, sport and home life ask of your body." },
   { when: "Then", title: "Show how you move", body: "They watch you bend, reach, walk or squat, and check strength and movement around the sore area, looking for what may be causing it." },
   { when: "Same visit", title: "Start treatment", body: "You get your first treatment there and then. Traction is included when your physiotherapist recommends it." },

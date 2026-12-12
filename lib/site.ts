@@ -9,7 +9,7 @@ export const site = {
   // To confirm: the number the clinic answers WhatsApp on.
   whatsappNumber: "254181843045",
   address: {
-    line1: "GNF Mall, second floor, unit F 208",
+    line1: "GNF Mall, second floor, unit F 205",
     line2: "Karen-Ngong Road, Nairobi",
     short: "Second floor, GNF Mall",
   },

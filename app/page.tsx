@@ -13,14 +13,14 @@ const jsonLd = {
   url: site.url,
   telephone: "+254181843045",
   priceRange: "KES 2,500 to 4,500",
-  address: { "@type": "PostalAddress", streetAddress: "GNF Mall, second floor, F 208, Karen-Ngong Road", addressLocality: "Nairobi", addressCountry: "KE" },
+  address: { "@type": "PostalAddress", streetAddress: "GNF Mall, second floor, F 205, Karen-Ngong Road", addressLocality: "Nairobi", addressCountry: "KE" },
 };
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const facts = [
   { icon: "star", title: `${site.reviews.rating} on Google`, note: `From ${site.reviews.count} reviews` },
-  { icon: "building", title: "GNF Mall, Karen", note: "Second floor, unit F 208" },
+  { icon: "building", title: "GNF Mall, Karen", note: "Second floor, unit F 205" },
   { icon: "chat", title: "Replies in 15 minutes", note: "On WhatsApp, when open" },
   { icon: "home", title: "Home visits", note: "From KES 4,500" },
 ];

@@ -41,7 +41,7 @@ Near the form, in `subhead`: "Your details are only used to arrange your visit."
 
 **After submitting:** keep the button showing a spinner until the request is saved. Then show a confirmation screen with:
 - date, time and visit type;
-- a map link and "Second floor, unit F 208";
+- a map link and "Second floor, unit F 205";
 - what to wear and bring;
 - how to reschedule.
 
