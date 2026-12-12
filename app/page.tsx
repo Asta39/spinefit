@@ -56,16 +56,13 @@ export default function Home() {
               <div className="ill-box"><Loop name={c.loop} /></div>
             </Link>
           ))}
-          {[surgery, stroke].map((c) => (
-            <Link key={c.slug} href={`/conditions/${c.slug}`} className="tile tile-text span-2">
+          {[surgery, stroke, children].map((c) => (
+            <Link key={c.slug} href={`/conditions/${c.slug}`} className="tile tile-small span-2">
+              <div className="ill-box"><Loop name={c.loop} /></div>
               <h3 className="h-3">{c.nav}</h3>
               <p>{c.summary}</p>
             </Link>
           ))}
-          <Link href={`/conditions/${children.slug}`} className="tile tile-text span-2">
-            <h3 className="h-3">{children.nav}</h3>
-            <p>{children.summary}</p>
-          </Link>
         </div>
       </section>
 

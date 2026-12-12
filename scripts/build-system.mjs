@@ -52,8 +52,8 @@ const components = names.filter((n) => existsSync(join(SRC, "components", n, "RE
 }).join("");
 for (const f of ["bundle.css", "bundle.js"]) cpSync(join(SRC, "components", f), join(OUT, f));
 
-// Illustrations: the four loops.
-const loops = [["stretch", "Stretch", "Home page hero"], ["table", "On the table", "Hands-on treatment"], ["knee", "Knee", "Knee and sports injuries"], ["desk", "Desk", "Back and neck pain"]];
+// Illustrations: the loops.
+const loops = [["stretch", "Stretch", "Home page hero"], ["table", "On the table", "Hands-on treatment"], ["knee", "Knee", "Knee and sports injuries"], ["desk", "Desk", "Back and neck pain"], ["surgery", "Crutches", "After surgery"], ["stroke", "A careful step", "Stroke and neurological care"], ["child", "First steps", "Children's development"]];
 for (const [n] of loops) for (const e of ["mp4", "jpg"]) cpSync(join(SRC, "illustrations", `${n}.${e}`), join(OUT, "illustrations", `${n}.${e}`));
 cpSync(join(SRC, "illustrations", "illustrations.css"), join(OUT, "illustrations.css"));
 const illustrations = `<p>Ink line and stipple characters, generated as a still and then as an eight-second loop that flows and returns to its starting pose. White is knocked out so each one sits on any light tile. Under reduced motion the still shows instead.</p><div class=illgrid>${loops.map(([n, t, u]) => `<figure><div class=illbox><video class=illv src="illustrations/${n}.mp4" poster="illustrations/${n}.jpg" muted loop playsinline autoplay preload="metadata" aria-label="${t} illustration"></video></div><figcaption><strong>${t}</strong> ${u}</figcaption></figure>`).join("")}</div>`;

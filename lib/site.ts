@@ -40,13 +40,16 @@ export const visits: Visit[] = [
   { id: "chest", name: "Chest physiotherapy", note: "Needs a doctor's referral", price: "KES 3,000", bookable: false },
 ];
 
-export type Loop = "stretch" | "table" | "knee" | "desk";
+export type Loop = "stretch" | "table" | "knee" | "desk" | "surgery" | "stroke" | "child";
 
 export const loops: Record<Loop, { alt: string; ratio: string }> = {
   stretch: { alt: "A person stretching with both arms overhead, swaying slowly", ratio: "1 / 1" },
   table: { alt: "A physiotherapist working on the back of a patient lying on a treatment table", ratio: "4 / 3" },
   knee: { alt: "A person sitting on a stool, slowly bending and straightening one knee", ratio: "1 / 1" },
   desk: { alt: "A person at a laptop slowly rolling their head to ease a stiff neck", ratio: "1 / 1" },
+  surgery: { alt: "A man on two crutches with a knee brace, gently bending and lifting his knee", ratio: "1 / 1" },
+  stroke: { alt: "An older man with a walking stick practising a step while a physiotherapist supports his arm and back", ratio: "1 / 1" },
+  child: { alt: "A physiotherapist kneeling and holding a toddler's hands as the child practises a step", ratio: "1 / 1" },
 };
 
 export type Condition = {
@@ -102,7 +105,7 @@ export const conditions: Condition[] = [
     title: "Physiotherapy after surgery",
     summary: "Getting moving again after an operation, alongside your surgeon's advice.",
     lead: "After a joint replacement, a ligament repair or spinal surgery, the weeks that follow matter. We work to your surgeon's instructions and at your pace.",
-    loop: "table",
+    loop: "surgery",
     sounds: [
       "You have had, or are booked for, a knee, hip, shoulder or spinal operation",
       "The joint is stiff and swollen, and you are unsure how much to do",
@@ -118,7 +121,7 @@ export const conditions: Condition[] = [
     title: "Stroke and neurological care",
     summary: "Standing, stepping, turning and the everyday tasks that got hard.",
     lead: "After a stroke or with a condition that affects the nerves, steady and regular practice helps. We work with you and your family on the movements that matter most at home.",
-    loop: "stretch",
+    loop: "stroke",
     sounds: [
       "Weakness or stiffness on one side after a stroke",
       "Balance that is unsteady, or a fear of falling",
@@ -134,7 +137,7 @@ export const conditions: Condition[] = [
     title: "Children's development",
     summary: "Sitting, crawling, walking and coordination, at your child's pace.",
     lead: "If your child is late to sit, crawl or walk, or moves differently from other children, an assessment can show what is going on and what will help.",
-    loop: "table",
+    loop: "child",
     sounds: [
       "Your baby is late to hold their head up, roll, sit or crawl",
       "Your child walks on their toes, trips often or tires quickly",

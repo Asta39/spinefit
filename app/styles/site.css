@@ -67,6 +67,9 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .tile-feature { align-items: center; text-align: center; }
 .tile-feature p { margin-top: 8px; max-width: 420px; color: var(--ink-secondary); }
 .tile-feature .ill-box { width: 380px; max-width: 100%; aspect-ratio: 1; margin-top: 16px; }
+.tile-small { align-items: center; text-align: center; gap: 8px; padding-top: 32px; border-top: 1px solid rgba(0,0,0,0.1); }
+.tile-small .ill-box { width: 280px; max-width: 100%; aspect-ratio: 1; margin-bottom: 8px; }
+.tile-small p { color: var(--ink-secondary); max-width: 300px; }
 .tile-text { gap: 12px; padding-top: 28px; border-top: 1px solid rgba(0,0,0,0.1); }
 .tile-text p { color: var(--ink-secondary); }
 .pill-link { display: inline-flex; align-items: center; height: 44px; margin-top: 20px; padding: 0 20px; border-radius: 999px; font-size: 16px; font-weight: 500; color: var(--navy); box-shadow: inset 0 0 0 1px rgba(11,31,75,0.5); }
