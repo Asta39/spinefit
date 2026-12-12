@@ -8,7 +8,8 @@ a { color: inherit; }
 img, video { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 .num { font-variant-numeric: tabular-nums; }
-.wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+/* Side padding only, so a section's own top and bottom spacing is never wiped out. */
+.wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding-inline: 40px; }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--action); color: var(--on-action); border-radius: 999px; }
 .skip:focus { top: 12px; }
 .link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
@@ -93,7 +94,7 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .faq summary::after { content: "+"; font-weight: 400; color: var(--ink-secondary); transition: transform 200ms ease-out; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin-top: 12px; color: var(--ink-secondary); max-width: 60ch; }
-.closing { padding: 96px 0; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.closing { padding-block: 96px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 .footer { background: var(--surface-sunken); padding: 72px 0 0; overflow: hidden; }
 .footer .wrap { container-type: inline-size; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
@@ -146,9 +147,9 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 /* phone booking bar */
 
 @media (max-width: 900px) {
-  .wrap { padding: 0 20px; }
+  .wrap { padding-inline: 20px; }
   .nav-links { display: none; } .nav-menu { display: block; }
-  .section { padding-top: 64px; }
+  .section { padding-top: 64px; } .hero { padding-top: 40px; } .closing { padding-block: 72px; }
   .grid { grid-template-columns: minmax(0, 1fr); } .grid > * { grid-column: auto; }
   .grid { gap: 48px; }
   .stage { height: 380px; margin-top: 0; } .stage-ill { width: 360px; height: 360px; max-width: 100%; }
@@ -157,7 +158,7 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
   .split, .page-hero, .book { grid-template-columns: minmax(0, 1fr); }
   .price-stage { padding: 64px 20px 32px; border-radius: 32px; } .price-glass { padding: 12px 16px; }
   .page-hero { padding-top: 40px; gap: 24px; } .page-hero-ill { max-width: 420px; }
-  .book { gap: 0; } .book-aside { position: static; margin-top: 8px; }
+  .book { gap: 0; padding-bottom: 64px; } .book-aside { position: static; margin-top: 8px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
