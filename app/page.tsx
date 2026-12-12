@@ -3,7 +3,7 @@ import { Btn } from "@/components/Btn";
 import { Closing } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
 import { Loop } from "@/components/Loop";
-import { PriceTable } from "@/components/PriceTable";
+import { PricePanel } from "@/components/PricePanel";
 import { conditions, faqs, mapsEmbed, mapsUrl, site, visits, whatsappUrl } from "@/lib/site";
 
 const jsonLd = {
@@ -86,12 +86,7 @@ export default function Home() {
       </section>
 
       <section className="wrap section">
-        <div className="tile tile-dark price-stage" data-theme="dark">
-          <p className="h-4" style={{ color: "#c7d0e6" }}>Assessment and your first treatment</p>
-          <p className="price-big">{visits[0].price}</p>
-          <p style={{ maxWidth: 560 }}>Traction is included when your physio recommends it. Follow-up sessions cost the same.</p>
-          <div className="price-glass"><PriceTable rows={visits.slice(1)} heading="Other visits" /></div>
-        </div>
+        <PricePanel />
       </section>
 
       <section className="wrap section">

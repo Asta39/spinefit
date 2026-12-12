@@ -79,9 +79,26 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .steps { display: flex; flex-direction: column; margin: 32px 0; }
 .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid rgba(0,0,0,0.1); }
 .steps .n { font-size: 28px; line-height: 32px; font-weight: 600; color: #86868b; font-variant-numeric: tabular-nums; }
-.price-stage { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 32px 64px; border-radius: 44px; text-align: center; }
-.price-big { font-size: clamp(64px, 10vw, 136px); line-height: 1; font-weight: 600; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, #ffffff 20%, #a9bbe6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.price-glass { width: 100%; max-width: 660px; margin-top: 32px; padding: 20px 32px; border-radius: 28px; text-align: left; background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 0 0 1px rgba(255,255,255,0.1); }
+.price-stage { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: center; padding: 88px 72px; border-radius: 44px; }
+.price-stage.solo { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.price-stage.solo .price-incl { align-items: center; } .price-stage.solo .actions { justify-content: center; } .price-stage.solo .price-big { justify-content: center; }
+/* Two soft lights drifting slowly behind the price, and a corner of stipple like the illustrations. */
+.price-stage::before { content: ""; position: absolute; inset: -30%; z-index: -1; background: radial-gradient(34% 40% at 28% 34%, rgba(27,143,232,0.55), transparent 70%), radial-gradient(30% 36% at 76% 70%, rgba(126,150,255,0.38), transparent 70%); filter: blur(30px); animation: price-drift 18s ease-in-out infinite alternate; }
+.price-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.32) 1px, transparent 1.5px); background-size: 9px 9px; -webkit-mask-image: radial-gradient(70% 80% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(70% 80% at 100% 0%, #000 0%, transparent 70%); }
+@keyframes price-drift { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 100% { transform: translate(7%, 5%) rotate(14deg) scale(1.12); } }
+.price-main { display: flex; flex-direction: column; gap: 24px; }
+.price-eyebrow { font-size: 20px; line-height: 26px; font-weight: 500; color: #c7d0e6; }
+.price-big { display: flex; align-items: baseline; gap: 0.12em; font-size: clamp(88px, 12vw, 176px); line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
+.price-big .cur { font-size: 0.24em; letter-spacing: 0.02em; font-weight: 500; color: #9fb4e6; }
+.price-big .amt { background: linear-gradient(180deg, #ffffff 25%, #9db3ea 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 18px 40px rgba(27,143,232,0.45)); }
+.price-incl { display: flex; flex-direction: column; gap: 10px; color: #dbe3f6; }
+.price-incl li { display: flex; align-items: center; gap: 12px; }
+.price-incl li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: rgba(120,170,255,0.22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23bcd3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); }
+.price-list { padding: 28px 32px 12px; border-radius: 32px; background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 60px -30px rgba(0,0,0,0.6); }
+.price-list h3 { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4e6; padding-bottom: 12px; }
+.price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.12); }
+.price-list .name { font-weight: 500; color: #fff; } .price-list .note { font-size: 14px; line-height: 20px; color: #9fb0d6; }
+.price-list .amt { font-weight: 600; color: #fff; white-space: nowrap; }
 .rating { font-size: 96px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--navy); font-variant-numeric: tabular-nums; }
 .pad { display: flex; flex-direction: column; gap: 20px; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 12px 32px; font-variant-numeric: tabular-nums; }
@@ -156,7 +173,7 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
   .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; text-align: left; font-size: 14px; } .hero-facts li { padding: 0; } .hero-facts li + li { border-left: 0; }
   .tile-feature .ill-box { width: 300px; margin-top: 8px; }
   .split, .page-hero, .book { grid-template-columns: minmax(0, 1fr); }
-  .price-stage { padding: 64px 20px 32px; border-radius: 32px; } .price-glass { padding: 12px 16px; }
+  .price-stage { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 56px 24px 24px; border-radius: 32px; } .price-stage.solo { padding-bottom: 56px; } .price-big { font-size: clamp(72px, 24vw, 120px); } .price-list { padding: 24px 20px 8px; border-radius: 24px; }
   .page-hero { padding-top: 40px; gap: 24px; } .page-hero-ill { max-width: 420px; }
   .book { gap: 0; padding-bottom: 64px; } .book-aside { position: static; margin-top: 8px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
@@ -165,4 +182,5 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .price-stage::before { animation: none; }
 }

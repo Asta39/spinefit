@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Btn } from "@/components/Btn";
 import { Closing } from "@/components/Closing";
+import { PricePanel } from "@/components/PricePanel";
 import { PriceTable } from "@/components/PriceTable";
 import { visits, whatsappUrl } from "@/lib/site";
 
@@ -13,12 +14,7 @@ export default function Prices() {
   return (
     <>
       <section className="wrap section" style={{ paddingTop: 40 }}>
-        <div className="tile tile-dark price-stage" data-theme="dark">
-          <h1 className="h-4" style={{ color: "#c7d0e6" }}>Assessment and your first treatment</h1>
-          <p className="price-big">{visits[0].price}</p>
-          <p style={{ maxWidth: 560 }}>Every new patient starts here. Traction is included when your physio recommends it.</p>
-          <div className="actions center" data-theme="dark"><Btn href="/book">Book an assessment</Btn></div>
-        </div>
+        <PricePanel heading="h1" list={false} />
       </section>
 
       <section className="wrap section">
