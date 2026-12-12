@@ -1,0 +1,24 @@
+/* Spinefit illustrations: navy ink line, stipple fills, solid ink accents. Slow loops; still under reduced motion. */
+.ill{display:block;overflow:visible;width:100%;height:100%}
+.ill .ill-ink{filter:url(#wob1);animation:ill-boil .9s steps(1) infinite}
+@keyframes ill-boil{0%{filter:url(#wob1)}50%{filter:url(#wob2)}}
+.ill path,.ill circle{fill:none;stroke:#0b1f4b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ill .wht{fill:#fff}.ill .dot{fill:url(#dots)}.ill .blk{fill:#0b1f4b}
+.ill .acc{fill:#1b8fe8;stroke:none}.ill .acc-line{stroke:#1b8fe8;stroke-width:5}
+.ill .sq{stroke-width:2.5;stroke-dasharray:260;animation:ill-sq 7s ease-in-out infinite}
+@keyframes ill-sq{0%,100%{stroke-dashoffset:0}50%{stroke-dashoffset:120}}
+.ill .tick{animation:ill-tick 2.4s steps(1) infinite}
+@keyframes ill-tick{0%{opacity:1}60%{opacity:0}}
+.ill g{transform-box:view-box}
+.ill .sway{transform-origin:206px 238px;animation:ill-sway 6s ease-in-out infinite}
+@keyframes ill-sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.ill .press{animation:ill-press 2.8s ease-in-out infinite}
+@keyframes ill-press{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+.ill .shin{transform-origin:270px 234px;animation:ill-shin 5s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes ill-shin{0%,12%,100%{transform:rotate(0)}45%,62%{transform:rotate(-78deg)}}
+.ill .tilt{transform-origin:170px 152px;animation:ill-tilt 7s ease-in-out infinite}
+@keyframes ill-tilt{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+@media (prefers-reduced-motion:reduce){.ill *,.ill .ill-ink{animation:none!important}}
+
+/* Generated illustration loops: muted video, white knocked out so it sits on any light tile. */
+.illv{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}

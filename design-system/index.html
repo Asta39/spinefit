@@ -1,0 +1,339 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Spinefit design system</title>
+<link rel="preload" href="Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="illustrations.css"><style>
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font-sans);color:var(--ink);background:#fff;font-size:17px;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav div{max-width:980px;margin:0 auto;padding:0 20px;height:52px;display:flex;gap:22px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav a{color:var(--ink);text-decoration:none;opacity:.8} nav a:hover{opacity:1} nav a.brand{font-weight:600;color:var(--navy);opacity:1;margin-right:auto}
+main{max-width:980px;margin:0 auto;padding:0 20px 120px}
+header.top{padding:72px 0 8px} .meta{font-size:15px;color:var(--ink-secondary);margin:0 0 12px} .big{font-size:clamp(40px,7vw,72px);font-weight:600;letter-spacing:-.03em;color:var(--ink-heading);line-height:1.02;margin:0 0 16px} .lede{font-size:21px;color:var(--ink-secondary);max-width:640px;margin:0 0 40px}
+.cover{width:100%;height:288px;border:0;border-radius:28px;display:block}
+section{padding-top:88px} h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;color:var(--ink-heading);font-weight:600;margin:0 0 20px}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;color:var(--ink-heading);font-weight:600;margin:56px 0 12px} h3{font-size:20px;font-weight:600;margin:32px 0 8px}
+p,li{max-width:720px} ul,ol{padding-left:22px} li{margin:6px 0} a{color:var(--link)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.82em;background:var(--surface-sunken);padding:1px 5px;border-radius:5px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px;margin:16px 0} th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)} th{background:var(--surface-sunken);font-weight:600}
+.sw{display:inline-block;width:16px;height:16px;border-radius:5px;border:1px solid rgba(0,0,0,.15);vertical-align:-3px;margin-right:6px}
+.ts{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center} .tsmeta{font-size:13px} .muted{color:var(--ink-secondary)}
+.comp{border-top:1px solid var(--line);padding-top:28px;margin-top:44px} .compdoc h1{font-size:28px;margin:0 0 8px} .compdoc p,.compdoc li{font-size:16px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px} .frames iframe{display:block;width:100%;border:1px solid var(--line);border-radius:18px} .lbl{font-size:13px;color:var(--ink-secondary);margin:0 0 6px}
+.illgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px} figure{margin:0} .illbox{aspect-ratio:1;padding:24px;border-radius:36px;background:radial-gradient(120% 90% at 50% 0%,#fff 0%,#f5f5f7 60%,#ececf0 100%);box-shadow:var(--shadow-tile)} figcaption{font-size:15px;color:var(--ink-secondary);padding:12px 8px 0} figcaption strong{color:var(--ink);font-weight:600;margin-right:6px}
+@media (max-width:760px){.frames,.illgrid{grid-template-columns:1fr}.ts{grid-template-columns:1fr;gap:6px}header.top{padding-top:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><div><a class=brand href="#top">Spinefit design system</a><a href="#brand">Brand book</a><a href="#copy">Copy</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Spacing</a><a href="#illustrations">Illustrations</a><a href="#components">Components</a><a href="../">Website preview</a></div></nav>
+<main id=top><header class=top><p class=meta>Version 3, 12 December 2026</p><p class=big>Spinefit design system</p><p class=lede>The rules for the public website and for Spinefit Desk: how it looks, how it reads, and the parts it is built from.</p><iframe class=cover src="Cover-light.html" title="Cover"></iframe></header>
+<section id=brand><h1>1. Brand book</h1><p>Spinefit is a physiotherapy clinic at GNF Mall, Karen-Ngong Road, Nairobi. This system serves two products: the public website, whose job is to turn a person in pain into a booked first visit, and Spinefit Desk, the staff tool for leads, bookings and clock-in. Both follow Apple's habits: one clear thing per screen, type doing the work, one tint for actions, motion that explains. The website is bright, Apple-white and alive with a few looping line illustrations. Desk is dense, quiet and fast.</p>
+<h2>Principles</h2>
+<ol>
+<li><strong>One job per screen.</strong> Every website screen has one primary action, and it is almost always "Book an assessment". Every Desk screen answers "what needs me now?".</li>
+<li><strong>Facts over adjectives.</strong> Prices, times, place and what happens next. Never a claim the clinic cannot prove.</li>
+<li><strong>Calm for people in pain.</strong> No pop-ups, no countdowns, no autoplay video or sound. Motion is slow and looping only in illustrations, and it stops under reduced motion.</li>
+<li><strong>Works on a cheap Android phone on mobile data.</strong> One variable font file (45 KB) and illustrations drawn in SVG, a few KB each. Glass always has a solid fallback.</li>
+<li><strong>Status is never colour alone.</strong> Every state carries a word or an icon too.</li>
+</ol>
+<h2>Voice and copy</h2>
+<ul>
+<li>Write in the patient's words: "back pain that won't settle", not "lumbar dysfunction". Use the clinical term once, in brackets, if people search for it.</li>
+<li>Second person, sentence case, short sentences. "You", never "our valued patients". The clinic is "we".</li>
+<li>Every line must be checkable. Write "KES 3,500 for your assessment and first session", never "affordable care".</li>
+<li>Use "may help", as the Physiotherapy Council's code requires. Never promise outcomes, timeframes or a number of sessions.</li>
+<li>No exclamation marks, no emoji, no em dashes in headlines. Avoid: seamless, holistic journey, world-class, cutting-edge, "say goodbye to".</li>
+<li>Keep conditions qualified as the facts are: "Sunday 9:00 to 15:00, by booking only".</li>
+<li>Errors give one sentence on what happened and one on how to fix it: "That number looks short. Enter a Kenyan mobile number, like 0712 345 678."</li>
+</ul>
+<p>The full copy, call-to-action and booking-flow rules are in the <strong>Copy, CTAs and booking</strong> section.</p>
+<h2>Colour</h2>
+<ul>
+<li><strong>Apple white.</strong> The page is <code>surface</code>, pure white (#ffffff), as on apple.com. Alternate sections with <code>surface-sunken</code> bands (#f5f5f7) to pace a long page; cards, sheets and form panels are <code>surface-raised</code>. Desk's grouped lists sit on <code>surface-sunken</code>.</li>
+<li>Running text is <code>ink</code>. Supporting text is <code>ink-secondary</code>. <code>ink-tertiary</code> is only for placeholders and the quietest metadata, on <code>surface</code> or <code>surface-raised</code>.</li>
+<li>Headlines use <code>ink-heading</code>: navy in light, warm white in dark.</li>
+<li><strong>One tint.</strong> <code>action</code> fills primary buttons, selected slots and active tabs, and nothing else. Text on it is <code>on-action</code>. Secondary buttons use <code>action-tint</code> with <code>on-action-tint</code>.</li>
+<li><code>navy</code> and <code>navy-deep</code> are the brand: logo ground, footer band, illustration ink. <code>clinical</code> is an illustration highlight only. It is 3.1:1 on <code>surface</code>, so it is never text.</li>
+<li>Links in running text are <code>link</code>, always underlined.</li>
+<li>Status: <code>success</code>, <code>warning</code> and <code>critical</code>, each with a <code>-tint</code> background for badges and banners. Always pair them with a word ("Overdue", "Confirmed") or an icon.</li>
+<li>Dividers are <code>line</code>. Anything that marks the edge of a control (text field, unselected slot, checkbox) is <code>line-control</code>, which holds 3:1.</li>
+<li>Every text token is 4.5:1 or better on the surfaces its usage note names, in both themes.</li>
+<li>Dark mode follows the system setting. There is no in-app switch. In dark, <code>action</code> lightens, so text on it turns dark through <code>on-action</code>.</li>
+<li>WhatsApp buttons use the system's own button styles, not WhatsApp green. One tint per screen.</li>
+</ul>
+<h2>Typography</h2>
+<ul>
+<li><strong>One family: Outfit</strong>, a geometric sans-serif with no serifs, used for the website and Desk alike. It ships as one variable file (<code>fonts/Outfit-Variable.woff2</code>, weights 100 to 900, about 45 KB) under the SIL Open Font License 1.1, so it can be self-hosted and bundled. The device's system font is the fallback while it loads (<code>font-display: swap</code>).</li>
+<li>Weights in use: 400 for text, 500 for card headlines, 600 for headlines, labels and buttons. Never below 400: thin weights break up on low-end screens.</li>
+<li>Website hero: <code>display-hero</code> from 768px up, <code>display-1</code> on phones. Section headlines are <code>display-2</code>; card headlines are <code>display-3</code>.</li>
+<li>Running text is <code>body</code> at 17px with 26px leading. Never set running text below 16px on a phone.</li>
+<li>Labels and button text are <code>callout</code> at 600. Help text is <code>subhead</code>. <code>footnote</code> is the smallest size for anything people must read. <code>caption</code> is only for uppercase badge and eyebrow labels.</li>
+<li>Tracking tightens as size grows: -0.025em at hero size, 0 at body size. Outfit's round, open letters need the tighter tracking at large sizes to hold together as words.</li>
+<li>Keep running text within <code>content-max</code>, about 70 characters a line.</li>
+<li>Set prices, times and counts with <code>font-variant-numeric: tabular-nums</code> so columns line up.</li>
+<li>Size type in rem so it follows the reader's text-size setting.</li>
+<li>Preload the font file on every page: <code>&lt;link rel="preload" href="/fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin&gt;</code>.</li>
+</ul>
+<h2>Space, size and layout</h2>
+<ul>
+<li>Spacing steps are the <code>space-*</code> tokens on a 4px base. Don't invent in-between values.</li>
+<li>Page margins: <code>space-4</code> on phones, <code>space-6</code> on tablets, <code>space-10</code> on desktop. The content area is at most <code>page-max</code> wide.</li>
+<li>Section spacing: <code>space-12</code> on phones, <code>space-16</code> on tablets, <code>space-24</code> on desktop.</li>
+<li><strong>Targets.</strong> Everything tappable has a hit area of at least <code>target-min</code> (44 × 44px), including icon buttons and links in lists. Keep at least <code>space-2</code> between neighbouring targets.</li>
+<li><strong>Button heights.</strong> Small is <code>control-sm</code>, for Desk toolbars on tablet and desktop only, padded to a 44px hit area. Regular is <code>control-md</code>, the default everywhere. Large is <code>control-lg</code>, for the main booking action on phones and in the sticky booking bar.</li>
+<li>Text fields, slot cards and segmented controls are <code>control-md</code> tall.</li>
+<li>Desk list rows are at least <code>row-height</code> tall.</li>
+<li>On phones the primary action may span the content width. On wider screens buttons size to their label.</li>
+<li>Respect safe areas: pad the sticky booking bar with <code>env(safe-area-inset-bottom)</code>.</li>
+</ul>
+<h2>Shape and depth</h2>
+<ul>
+<li>Radii: <code>radius-sm</code> for badges, <code>radius-md</code> for fields and slots, <code>radius-lg</code> for cards, <code>radius-xl</code> for sheets, <code>radius-tile</code> for the website's large tiles. <strong>Every button is a pill</strong> (<code>radius-pill</code>), as are segmented controls, chips and glass capsules.</li>
+<li><strong>Lit tiles.</strong> On the website, content sits in large tiles 12px apart: a soft light from above (white at the top easing to <code>surface-sunken</code>), a white top edge and <code>shadow-tile</code>. One dark tile per page at most, in <code>navy</code> with the same light. In Desk, cards stay flat with a <code>line</code> border.</li>
+<li>Shadows: <code>shadow-gloss</code> on primary buttons, <code>shadow-tile</code> on tiles, <code>shadow-sheet</code> for bottom sheets, <code>shadow-pop</code> for menus and toasts.</li>
+<li><strong>Gloss, the way apple.com does it.</strong> The sticky header, the phone booking bar and floating capsules are frosted glass: <code>glass</code> with <code>backdrop-filter: saturate(1.8) blur(20px)</code> and a hairline edge. Buttons carry a lit top edge (<code>--gloss-fill</code> and <code>shadow-gloss</code>). Gradients are only ever light: top-lit fills and the sheen on one large number. No coloured gradient washes, no glow, no glass in Desk.</li>
+</ul>
+<h2>Controls and states</h2>
+<ul>
+<li><strong>Button hierarchy.</strong> Use <code>primary</code> (filled <code>action</code>) once per screen, for the most likely action. <code>tinted</code> (<code>action-tint</code>) is for secondary actions such as "Chat on WhatsApp". <code>plain</code> (text only, <code>link</code> colour) is for tertiary actions. <code>destructive</code> (<code>critical</code> fill) only appears inside a confirmation, never as the default.</li>
+<li>Every button has a pressed state: scale to 0.97 over 120ms with <code>ease-out</code>, and <code>action-pressed</code> on primary fills. Hover styles apply only under <code>@media (hover: hover) and (pointer: fine)</code>, so they don't stick on phones or the reception tablet.</li>
+<li>Keyboard focus is a 2px solid <code>focus</code> ring with a 2px gap in the surface colour, using <code>:focus-visible</code>. Never remove it.</li>
+<li>Disabled controls drop to 40% opacity and say why nearby. Prefer leaving a button enabled and explaining what is missing when it is tapped.</li>
+<li>Actions that take time show a spinner inside the button and keep its width. Disable the button while the action runs.</li>
+<li><strong>Text fields.</strong> The label always sits above the field. Placeholders give an example only. Help text sits below in <code>subhead</code>. Use the right <code>type</code>, <code>inputmode</code> and <code>autocomplete</code>: phone fields are <code>type="tel"</code> with <code>autocomplete="tel"</code>.</li>
+<li><strong>Validation.</strong> Validate a field when the person leaves it, not on every keystroke and not only on submit. The error replaces the help text, starts with an icon, keeps what they typed, and the first error takes focus on submit.</li>
+<li>Offer choices over typing: visit type and time are tappable cards, not dropdowns.</li>
+<li>Prefer undo over "Are you sure?". Confirm only what cannot be undone, such as deleting a patient record, and name the thing being deleted.</li>
+</ul>
+<h2>Motion</h2>
+<ul>
+<li>Easing: <code>ease-out</code> is <code>cubic-bezier(0.23, 1, 0.32, 1)</code> for things entering or reacting. <code>ease-in-out</code> is <code>cubic-bezier(0.77, 0, 0.175, 1)</code> for things moving on screen. Sheets use <code>cubic-bezier(0.32, 0.72, 0, 1)</code>. Never <code>ease-in</code>.</li>
+<li>Durations: press 120ms; tooltip 150ms; menu 200ms; sheet 300ms in and 240ms out. Nothing in the interface takes longer than 300ms except a sheet.</li>
+<li>Animate only <code>transform</code> and <code>opacity</code>. Never <code>transition: all</code>.</li>
+<li>Enter from <code>scale(0.96)</code> and <code>opacity: 0</code>, never from <code>scale(0)</code>. Menus grow from their trigger; dialogs stay centred.</li>
+<li>A drag-to-dismiss sheet follows the finger and settles with a spring (no bounce). Everything else uses CSS transitions.</li>
+<li>Don't animate what staff do a hundred times a day in Desk: switching tabs, opening a row, typing.</li>
+<li>Illustrations loop slowly: 8 seconds a cycle, flowing, at most two in view at a time. Under <code>prefers-reduced-motion</code>, show the still poster instead of playing the loop.</li>
+<li>Under <code>prefers-reduced-motion: reduce</code>, replace slides and scales with a 200ms fade. Under <code>prefers-contrast: more</code>, swap <code>line</code> for <code>line-control</code>.</li>
+</ul>
+<h2>Illustration and imagery</h2>
+<ul>
+<li>The website works without photography. The current site's stock-style photos are not used.</li>
+<li><strong>Style: ink line and stipple.</strong> Loose hand-drawn outlines in <code>navy</code>, dotted stipple shading on clothes and furniture, solid navy for hair, shoes and plants, white bodies, a squiggle and a few spark ticks for life. No other colour. People have simple friendly faces and big, soft bodies.</li>
+<li><strong>They move, and the movement flows.</strong> Each drawing loops one true movement (a side stretch, kneading hands, a knee bending, a neck roll) over 8 seconds, slow and continuous like a yoga flow, ending on the frame it starts on. Loops are short muted videos (H.264, 720px, about 250 to 600 KB) with a still poster, placed with the <code>illv</code> class from <code>illustrations/illustrations.css</code>, which knocks out the white so they sit on any light tile. Never on a dark tile, and never inside a transformed wrapper.</li>
+<li><strong>How they are made.</strong> The four so far (<code>stretch</code>, <code>table</code>, <code>knee</code>, <code>desk</code>) are generated in Higgsfield: the still with Nano Banana Pro, using <code>stretch.png</code> as the style reference, then the loop with Kling 3.0 using the still as both first and last frame. The master stills are the <code>.png</code> files in <code>illustrations/</code>. The earlier coded SVG versions are kept in <code>illustrations/coded/</code>.</li>
+<li>Each illustration answers a question: the body map on the booking page, what traction does, the walk from the GNF Mall entrance to F 208. Use one per page section at most. Never use one as wallpaper.</li>
+<li>Illustrated characters may be AI-generated, in the house style above and checked by a person before use. No AI-generated photographs of people, no stock smiles, no anatomy that looks like a medical textbook.</li>
+<li>If the owner agrees to a shoot of the real rooms and team, with signed consent, real photos may replace drawings in "Your physio" and "The clinic". Show hands, equipment and space, not posed smiles.</li>
+<li>No patient photos, ever, without written consent on file.</li>
+</ul>
+<h2>Iconography</h2>
+<ul>
+<li>Icons are 24px-grid line icons at a 1.5px stroke, matching the text weight beside them. Use <code>icon-md</code> in buttons and rows and <code>icon-sm</code> in badges and small buttons.</li>
+<li>Icons take the colour of the text next to them.</li>
+<li>An icon never stands alone for an action unless it is a known one (phone, close, back), and it always has an accessible label.</li>
+<li>WhatsApp is shown with a plain chat-bubble icon and the word "WhatsApp", not the WhatsApp logo.</li>
+</ul>
+<h2>Logo</h2>
+<ul>
+<li>The logo is in navy and is not yet part of this system. Until the owner provides the original file, set the name "Spinefit" in Outfit 600 in <code>ink-heading</code>. Never redraw the mark.</li>
+</ul>
+<h2>Desk (the staff tool)</h2>
+<ul>
+<li>Desk uses Outfit too, at the text sizes only: <code>title</code> and below.</li>
+<li>The home screen is the queue: overdue leads first, then today's arrivals, then unfinished notes.</li>
+<li>Rows show status with a <code>Badge</code> and a word. Overdue is <code>critical</code>, due soon is <code>warning</code>, done is <code>success</code>.</li>
+<li>On tablet and desktop: a sidebar of at most five sections. On phones: a tab bar of the same five.</li>
+<li>Quick actions (book, log payment, clock in) open as sheets. They are never new pages.</li>
+</ul></section>
+<section id=copy><h1>2. Copy, CTAs and booking</h1><p>The website has one job: turn a visitor into a booked first visit, or a WhatsApp chat that becomes one. These rules shape every page around that job. They obey two Kenyan constraints: the Physiotherapy Council's code forbids exaggerated claims, and the Data Protection Act forbids using health data for marketing.</p>
+<h2>Headlines</h2>
+<ul>
+<li>The hero says the problem in the reader's words, where we are, and what happens next. Example: <strong>"Back or neck pain? See a physiotherapist on Karen-Ngong Road."</strong></li>
+<li>The subhead carries the facts: "Your first visit is a full assessment and your first treatment, for KES 3,500. Pick an open time or message us on WhatsApp."</li>
+<li>An optional eyebrow above the headline names the category and place in <code>caption</code>: "PHYSIOTHERAPY · GNF MALL, KAREN".</li>
+<li>Every line must be something the reader can picture, prove true or false, and that a competitor couldn't use unchanged.</li>
+<li>Never use "Never [pain] again", "[Outcome] in [time]", "Stop [pain] for good", money-back guarantees or result guarantees. Guarantee the process only: "Reschedule free up to 2 hours before" (the policy is for the owner to confirm).</li>
+<li>Don't say "licensed", "certified" or "expert" until each physio's Physiotherapy Council registration is on the site to back it.</li>
+</ul>
+<h2>Calls to action</h2>
+<div class=tw><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Label</th>
+<th>Style</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main booking action</td>
+<td>Book an assessment</td>
+<td><code>Button</code> primary, large on phones</td>
+<td>Microcopy under it: "KES 3,500 · see open times"</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>Chat on WhatsApp</td>
+<td><code>Button</code> tinted</td>
+<td>Opens WhatsApp with a neutral pre-filled message, no condition in it</td>
+</tr>
+<tr>
+<td>Phone</td>
+<td>Call the clinic</td>
+<td><code>Button</code> plain</td>
+<td>The number is shown as text too: 0181 843 045</td>
+</tr>
+<tr>
+<td>Booking form submit</td>
+<td>Confirm my booking</td>
+<td><code>Button</code> primary, large</td>
+<td></td>
+</tr>
+<tr>
+<td>Condition page</td>
+<td>Book an assessment for back pain</td>
+<td><code>Button</code> primary</td>
+<td>Opens the booking flow with the visit type already chosen</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Labels are a verb plus what the person gets. Never "Submit", "Learn more", "Get started" or "Click here".</li>
+<li>One primary button per screen. The first phone-width screen shows the promise, one proof point ("5.0 on Google from 14 reviews") and the primary button.</li>
+<li>Repeat the primary action at decision points: after "Your first visit", after prices and at the end of the page.</li>
+<li>On phones, the <code>BookingBar</code> sticks to the bottom once the hero's button has scrolled out of view. It holds the primary button and two icon buttons for WhatsApp and phone. It is never a pop-up or overlay.</li>
+<li>Header: at most six items, with "Book" as the rightmost, as a primary button.</li>
+</ul>
+<h2>The booking flow</h2>
+<p>The flow takes four short steps and about 30 seconds. A <code>Steps</code> indicator shows the progress.</p>
+<ol>
+<li><strong>Visit type.</strong> Tappable <code>ChoiceCards</code>: Initial assessment (KES 3,500), Follow-up (KES 3,500), Dry cupping (KES 2,500), Compression therapy (from KES 1,500), Home visit (from KES 4,500). Coming from a condition page, the type is already selected. Chest physiotherapy shows "Needs a doctor's referral" and asks for it after the booking.</li>
+<li><strong>Time.</strong> <code>SlotPicker</code> with real open slots for the next 7 days. Only real availability. No "only 2 left" unless it's true and useful.</li>
+<li><strong>Name.</strong> One field, <code>autocomplete="name"</code>.</li>
+<li><strong>Phone.</strong> <code>type="tel"</code>, accepts 07…, 01… and +254. Help text says why: "We send your confirmation on WhatsApp."</li>
+<li><strong>Optional: what brings you in.</strong> One optional line. Help text: "A few words is enough, like 'lower back'. No medical history needed." This is never sent on WhatsApp.</li>
+</ol>
+<p>Near the form, in <code>subhead</code>: "Your details are only used to arrange your visit." · "We reply within 15 minutes during opening hours." · "Prefer to chat? WhatsApp us."</p>
+<p><strong>After submitting:</strong> keep the button showing a spinner until the request is saved. Then show a confirmation screen with:
+- date, time and visit type;
+- a map link and "Second floor, unit F 208";
+- what to wear and bring;
+- how to reschedule.</p>
+<p>The WhatsApp confirmation carries the name, date, time and place only.</p>
+<p><strong>Errors</strong> sit next to the field, keep what was typed, and say how to fix it: "Enter a Kenyan mobile number, like 0712 345 678."</p>
+<h2>Page order</h2>
+<p><strong>Home</strong>
+1. Hero: eyebrow, headline, subhead, primary button, WhatsApp and call, "5.0 on Google (14)".
+2. A practical strip: GNF Mall, second floor · today's hours · parking.
+3. "What brings you in?": links to condition pages (back and neck pain, knee and sports injuries, after surgery, stroke and neurological care, children's development).
+4. Your first visit, in four steps.
+5. Prices, with the package table.
+6. Your physiotherapists: names, qualifications, Council registration.
+7. Google reviews, quoted with the names as Google shows them.
+8. Map and hours.
+9. Questions: referral, number of sessions, what to wear, insurance.
+10. Final booking action.</p>
+<p><strong>Condition page (for example, low back pain)</strong>
+1. A hero that matches the search: "Physiotherapy for low back pain in Karen".
+2. Proof: rating and practical facts.
+3. "Does this sound like you?": the problem in patients' words.
+4. What the assessment checks.
+5. Treatments that may be used, such as exercise, manual therapy and traction (included in the fee).
+6. How many sessions: "Your physio will suggest a plan after the assessment." No promised number.
+7. When to see a doctor first: red-flag symptoms.
+8. Prices.
+9. Questions.
+10. "Book an assessment for back pain", with the visit type pre-selected.</p>
+<p>Keep the site flat: <code>/conditions/low-back-pain</code>, <code>/services/home-visits</code>, <code>/book</code>.</p>
+<h2>Prices</h2>
+<ul>
+<li>Prices are HTML text, with <code>Offer</code> structured data, never images.</li>
+<li>List the single session first. Show the per-session cost for packages: 5 sessions KES 16,500 (KES 3,300 a session, KES 1,000 less than five single sessions); 10 sessions KES 30,000 (KES 3,000 a session).</li>
+<li>Say what's included ("Traction is included when your physio recommends it") and what's needed ("Chest physiotherapy needs a doctor's referral").</li>
+<li>No "Most popular" badge unless booking data shows it. Say packages are suggested after your assessment.</li>
+<li>Package expiry and refund terms are still to be confirmed with the owner. Don't publish packages until they are.</li>
+</ul>
+<h2>Persuasion we use, and what we avoid</h2>
+<p><strong>We use:</strong>
+- <strong>A tiny first step.</strong> Tap a time, don't fill a form.
+- <strong>Visible progress.</strong> The <code>Steps</code> indicator.
+- <strong>Social proof with its count.</strong> "5.0 from 14 Google reviews", never the rating alone.
+- <strong>Real authority.</strong> Names, qualifications and Council registration.
+- <strong>Clear defaults.</strong> The visit type is pre-selected from the condition page.
+- <strong>A warm confirmation screen.</strong>
+- <strong>Per-session prices</strong> for packages.</p>
+<p><strong>We avoid:</strong>
+- fake scarcity and countdowns;
+- "Don't miss out" loss framing;
+- exit pop-ups and discount pop-ups;
+- guilt-trip "No thanks, I like pain" buttons;
+- testimonials that name a condition or outcome without written consent;
+- before-and-after claims;
+- ad pixels or retargeting on condition and booking pages, because health interest is health data.</p></section>
+<section id=colour><h1>3. Colour tokens</h1><p>Light and dark values for every colour token.</p><div class=tw><table><tr><th>Token</th><th>Light</th><th>Dark</th><th>Usage</th></tr><tr><td><code>surface</code></td><td><span class=sw style='background:#ffffff'></span>#ffffff</td><td><span class=sw style='background:#0e131b'></span>#0e131b</td><td>Page background on the website and in Desk: Apple white, #ffffff.</td></tr><tr><td><code>surface-raised</code></td><td><span class=sw style='background:#ffffff'></span>#ffffff</td><td><span class=sw style='background:#171d27'></span>#171d27</td><td>Cards, sheets, form panels and the booking sheet. On a `surface` page, give them a `line` border; on a `surface-sunken` band they stand out on their own.</td></tr><tr><td><code>surface-sunken</code></td><td><span class=sw style='background:#f5f5f7'></span>#f5f5f7</td><td><span class=sw style='background:#0a0e14'></span>#0a0e14</td><td>Alternate section bands on the website (Apple&#x27;s light grey), grouped-list backgrounds in Desk, the price table band.</td></tr><tr><td><code>line</code></td><td><span class=sw style='background:#d2d2d7'></span>#d2d2d7</td><td><span class=sw style='background:#2a3240'></span>#2a3240</td><td>Hairline dividers between rows and sections. Decorative only: never the only edge of a control.</td></tr><tr><td><code>line-control</code></td><td><span class=sw style='background:#86868b'></span>#86868b</td><td><span class=sw style='background:#6b7280'></span>#6b7280</td><td>Borders of text fields, unselected slots and checkboxes. At least 3:1 on `surface` and `surface-sunken`.</td></tr><tr><td><code>ink</code></td><td><span class=sw style='background:#1d1d1f'></span>#1d1d1f</td><td><span class=sw style='background:#f1ede6'></span>#f1ede6</td><td>Body copy and labels on `surface`, `surface-raised` and `surface-sunken`. 15:1 or better in both themes.</td></tr><tr><td><code>ink-secondary</code></td><td><span class=sw style='background:#6e6e73'></span>#6e6e73</td><td><span class=sw style='background:#aab0bb'></span>#aab0bb</td><td>Supporting text: subheads, help text, timestamps, prices&#x27; small print. 4.6:1 or better on every surface in both themes.</td></tr><tr><td><code>ink-tertiary</code></td><td><span class=sw style='background:#737378'></span>#737378</td><td><span class=sw style='background:#8e94a0'></span>#8e94a0</td><td>Placeholders and the quietest metadata, on `surface` and `surface-raised` only (4.7:1). Not on `surface-sunken` in light.</td></tr><tr><td><code>ink-heading</code></td><td><span class=sw style='background:#0b1f4b'></span>#0b1f4b</td><td><span class=sw style='background:#f1ede6'></span>#f1ede6</td><td>Headlines on the website and Desk. Spinefit navy in light, warm white in dark.</td></tr><tr><td><code>navy</code></td><td><span class=sw style='background:#0b1f4b'></span>#0b1f4b</td><td><span class=sw style='background:#0b1f4b'></span>#0b1f4b</td><td>Spinefit&#x27;s brand navy, from the logo and the current site. Logo ground, illustration ink, footer band. Same in both themes.</td></tr><tr><td><code>navy-deep</code></td><td><span class=sw style='background:#071536'></span>#071536</td><td><span class=sw style='background:#071536'></span>#071536</td><td>Pressed state of navy fills; the darkest illustration ink.</td></tr><tr><td><code>clinical</code></td><td><span class=sw style='background:#1b8fe8'></span>#1b8fe8</td><td><span class=sw style='background:#5cb0f5'></span>#5cb0f5</td><td>The current site&#x27;s clinical blue. Illustration highlights only (the spine line&#x27;s accent, body-map hotspots). Never text in light: 3.1:1.</td></tr><tr><td><code>action</code></td><td><span class=sw style='background:#0b1f4b'></span>#0b1f4b</td><td><span class=sw style='background:#a8c1ff'></span>#a8c1ff</td><td>The one tint: fill of primary buttons, selected slots, toggles that are on, the active tab. One primary action per screen.</td></tr><tr><td><code>action-pressed</code></td><td><span class=sw style='background:#071536'></span>#071536</td><td><span class=sw style='background:#8eaaf0'></span>#8eaaf0</td><td>Primary button while pressed.</td></tr><tr><td><code>on-action</code></td><td><span class=sw style='background:#ffffff'></span>#ffffff</td><td><span class=sw style='background:#071536'></span>#071536</td><td>Text and icons on an `action` fill. 16:1 light, 10:1 dark. Never hard-code white.</td></tr><tr><td><code>action-tint</code></td><td><span class=sw style='background:#e8ecf4'></span>#e8ecf4</td><td><span class=sw style='background:#1c2740'></span>#1c2740</td><td>Fill of tinted (secondary) buttons and the selected row in Desk. Text on it is `on-action-tint`.</td></tr><tr><td><code>on-action-tint</code></td><td><span class=sw style='background:#0b1f4b'></span>#0b1f4b</td><td><span class=sw style='background:#a8c1ff'></span>#a8c1ff</td><td>Text on `action-tint`. 13:1 light, 8.3:1 dark.</td></tr><tr><td><code>link</code></td><td><span class=sw style='background:#1767b0'></span>#1767b0</td><td><span class=sw style='background:#8cc4ff'></span>#8cc4ff</td><td>Inline links in body copy, on any surface (4.8:1 or better). Underlined, always.</td></tr><tr><td><code>focus</code></td><td><span class=sw style='background:#1767b0'></span>#1767b0</td><td><span class=sw style='background:#8cc4ff'></span>#8cc4ff</td><td>Keyboard focus ring: 2px solid, 2px offset in the surface colour. 4.8:1 or better on every surface.</td></tr><tr><td><code>success</code></td><td><span class=sw style='background:#1d7348'></span>#1d7348</td><td><span class=sw style='background:#5cc58c'></span>#5cc58c</td><td>Confirmed booking, clocked in, paid. Always with a word or icon, never colour alone.</td></tr><tr><td><code>success-tint</code></td><td><span class=sw style='background:#e2f1e8'></span>#e2f1e8</td><td><span class=sw style='background:#15301f'></span>#15301f</td><td>Background of success badges and banners; text on it is `success`.</td></tr><tr><td><code>warning</code></td><td><span class=sw style='background:#8a5300'></span>#8a5300</td><td><span class=sw style='background:#e5a54b'></span>#e5a54b</td><td>Due soon, unconfirmed, at risk. Always with a word or icon.</td></tr><tr><td><code>warning-tint</code></td><td><span class=sw style='background:#f8ecd6'></span>#f8ecd6</td><td><span class=sw style='background:#33240b'></span>#33240b</td><td>Background of warning badges; text on it is `warning`.</td></tr><tr><td><code>critical</code></td><td><span class=sw style='background:#b3261e'></span>#b3261e</td><td><span class=sw style='background:#ff8a80'></span>#ff8a80</td><td>Overdue leads, form errors, destructive actions. Always with a word or icon.</td></tr><tr><td><code>critical-tint</code></td><td><span class=sw style='background:#f9e3e1'></span>#f9e3e1</td><td><span class=sw style='background:#3a1614'></span>#3a1614</td><td>Background of error banners and overdue badges; text on it is `critical`.</td></tr><tr><td><code>on-critical</code></td><td><span class=sw style='background:#ffffff'></span>#ffffff</td><td><span class=sw style='background:#1a0605'></span>#1a0605</td><td>Text on a `critical` fill (destructive button). 6.5:1 light.</td></tr><tr><td><code>glass</code></td><td><span class=sw style='background:rgba(255,255,255,0.72)'></span>rgba(255,255,255,0.72)</td><td><span class=sw style='background:rgba(22,27,37,0.72)'></span>rgba(22,27,37,0.72)</td><td>Frosted glass: the sticky header, the phone booking bar and floating capsules. Always with backdrop-filter: saturate(1.8) blur(20px), and a solid `surface` fallback where blur is unsupported.</td></tr></table></div>
+</section><section id=type><h1>4. Typography</h1><p>One family, Outfit (variable, weights 100 to 900, SIL Open Font License 1.1), with the system font as fallback.</p><div class=ts><div class=tsmeta><code>display-hero</code><br>56px / 60px, weight 600<br><span class=muted>One per page: the home and condition-page hero on screens 768px and wider. Below 768px use `display-1`.</span></div><div style="font-size:56px;line-height:60px;font-weight:600;letter-spacing:-0.025em;color:var(--ink-heading)">Back pain that won&#x27;t settle?</div></div><div class=ts><div class=tsmeta><code>display-1</code><br>40px / 44px, weight 600<br><span class=muted>Hero on phones; page titles on desktop.</span></div><div style="font-size:40px;line-height:44px;font-weight:600;letter-spacing:-0.02em;color:var(--ink-heading)">Back pain that won&#x27;t settle?</div></div><div class=ts><div class=tsmeta><code>display-2</code><br>32px / 38px, weight 600<br><span class=muted>Section headlines.</span></div><div style="font-size:32px;line-height:38px;font-weight:600;letter-spacing:-0.015em;color:var(--ink-heading)">Your first visit, minute by minute</div></div><div class=ts><div class=tsmeta><code>display-3</code><br>24px / 30px, weight 500<br><span class=muted>Card and sub-section headlines; pull quotes from Google reviews.</span></div><div style="font-size:24px;line-height:30px;font-weight:500;letter-spacing:-0.01em;color:var(--ink-heading)">Knee after surgery</div></div><div class=ts><div class=tsmeta><code>title</code><br>20px / 26px, weight 600<br><span class=muted>Desk screen titles and sheet titles.</span></div><div style="font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.01em;color:var(--ink-heading)">Today</div></div><div class=ts><div class=tsmeta><code>headline</code><br>17px / 24px, weight 600<br><span class=muted>List row titles, field group titles, the label on a slot card.</span></div><div style="font-size:17px;line-height:24px;font-weight:600;letter-spacing:-0.005em;color:var(--ink-heading)">Initial assessment</div></div><div class=ts><div class=tsmeta><code>body</code><br>17px / 26px, weight 400<br><span class=muted>All running text on the website. Never smaller than 16px on a phone.</span></div><div style="font-size:17px;line-height:26px;font-weight:400;letter-spacing:0em;color:var(--ink-heading)">Your physio will ask about your pain, check how you move and agree a plan with you.</div></div><div class=ts><div class=tsmeta><code>callout</code><br>16px / 22px, weight 400<br><span class=muted>Button labels, text-field input text, prices beside a service.</span></div><div style="font-size:16px;line-height:22px;font-weight:400;letter-spacing:0;color:var(--ink-heading)">KES 3,500 · first visit</div></div><div class=ts><div class=tsmeta><code>subhead</code><br>15px / 20px, weight 400<br><span class=muted>Help text under fields, secondary lines in Desk rows.</span></div><div style="font-size:15px;line-height:20px;font-weight:400;letter-spacing:0;color:var(--ink-heading)">We reply within 15 minutes during opening hours.</div></div><div class=ts><div class=tsmeta><code>footnote</code><br>13px / 18px, weight 400<br><span class=muted>Timestamps, legal lines, table captions. The smallest size for anything people must read.</span></div><div style="font-size:13px;line-height:18px;font-weight:400;letter-spacing:0;color:var(--ink-heading)">Last updated 12 Dec 2026</div></div><div class=ts><div class=tsmeta><code>caption</code><br>12px / 16px, weight 600<br><span class=muted>Badge text and eyebrow labels, uppercase. Nothing else.</span></div><div style="font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink-heading)">OVERDUE</div></div>
+</section><section id=space><h1>5. Spacing, radius, sizes and shadows</h1><h2>Spacing</h2><div class=tw><table><tr><th>Token</th><th>Value</th><th>Usage</th></tr><tr><td><code>space-1</code></td><td>4px</td><td>Icon-to-label gap inside badges.</td></tr><tr><td><code>space-2</code></td><td>8px</td><td>Gap between a label and its field; between stacked lines in a row.</td></tr><tr><td><code>space-3</code></td><td>12px</td><td>Gap between buttons side by side; slot grid gap.</td></tr><tr><td><code>space-4</code></td><td>16px</td><td>Page side margin on phones; card padding on phones; Desk row padding.</td></tr><tr><td><code>space-5</code></td><td>20px</td><td>Gap between form fields.</td></tr><tr><td><code>space-6</code></td><td>24px</td><td>Card padding on desktop; page side margin on tablets.</td></tr><tr><td><code>space-8</code></td><td>32px</td><td>Gap between a headline and the content it introduces.</td></tr><tr><td><code>space-10</code></td><td>40px</td><td>Page side margin on desktop.</td></tr><tr><td><code>space-12</code></td><td>48px</td><td>Section spacing on phones.</td></tr><tr><td><code>space-16</code></td><td>64px</td><td>Section spacing on tablets.</td></tr><tr><td><code>space-24</code></td><td>96px</td><td>Section spacing on desktop.</td></tr></table></div><h2>Radius</h2><div class=tw><table><tr><th>Token</th><th>Value</th><th>Usage</th></tr><tr><td><code>radius-sm</code></td><td>6px</td><td>Badges, checkboxes, tooltips.</td></tr><tr><td><code>radius-md</code></td><td>10px</td><td>Text fields and slot cards.</td></tr><tr><td><code>radius-lg</code></td><td>14px</td><td>Cards and the price table.</td></tr><tr><td><code>radius-xl</code></td><td>22px</td><td>Sheets and dialogs (top corners only for bottom sheets).</td></tr><tr><td><code>radius-tile</code></td><td>36px</td><td>Large lit tiles on the website; 44px for a full-width stage.</td></tr><tr><td><code>radius-pill</code></td><td>999px</td><td>Every button, plus segmented controls, chips and glass capsules.</td></tr></table></div><h2>Sizes</h2><div class=tw><table><tr><th>Token</th><th>Value</th><th>Usage</th></tr><tr><td><code>target-min</code></td><td>44px</td><td>Minimum hit area in both directions for anything tappable, on every surface.</td></tr><tr><td><code>control-sm</code></td><td>36px</td><td>Small button and compact field height: Desk toolbars on desktop and tablet only, hit area padded to 44px.</td></tr><tr><td><code>control-md</code></td><td>44px</td><td>Regular button, text field, segmented control and slot card height.</td></tr><tr><td><code>control-lg</code></td><td>52px</td><td>Large button: the main booking action on phones and the sticky booking bar.</td></tr><tr><td><code>row-height</code></td><td>60px</td><td>Minimum Desk list row height (two lines of text).</td></tr><tr><td><code>icon-sm</code></td><td>16px</td><td>Icons inside small buttons and badges.</td></tr><tr><td><code>icon-md</code></td><td>20px</td><td>Icons inside regular and large buttons and list rows.</td></tr><tr><td><code>content-max</code></td><td>680px</td><td>Maximum width of running text (about 70 characters of `body`).</td></tr><tr><td><code>page-max</code></td><td>1200px</td><td>Maximum width of the website&#x27;s content area.</td></tr></table></div><h2>Shadows</h2><div class=tw><table><tr><th>Token</th><th>Light value</th><th>Usage</th></tr><tr><td><code>shadow-sheet</code></td><td>0 -1px 0 rgba(29,35,48,0.06), 0 -12px 32px rgba(29,35,48,0.12)</td><td>Bottom sheets and the sticky booking bar.</td></tr><tr><td><code>shadow-pop</code></td><td>0 1px 2px rgba(29,35,48,0.08), 0 8px 24px rgba(29,35,48,0.12)</td><td>Menus, popovers, toasts.</td></tr><tr><td><code>shadow-gloss</code></td><td>inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(0,0,0,0.25), 0 8px 20px -8px rgba(11,31,75,0.55)</td><td>Primary buttons: a lit top edge and a soft drop.</td></tr><tr><td><code>shadow-tile</code></td><td>inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(0,0,0,0.04), 0 40px 60px -45px rgba(11,31,75,0.35)</td><td>Lit tiles on the website.</td></tr></table></div></section>
+<section id=illustrations><h1>6. Illustrations</h1><p>Ink line and stipple characters, generated as a still and then as an eight-second loop that flows and returns to its starting pose. White is knocked out so each one sits on any light tile. Under reduced motion the still shows instead.</p><div class=illgrid><figure><div class=illbox><video class=illv src="illustrations/stretch.mp4" poster="illustrations/stretch.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Stretch illustration"></video></div><figcaption><strong>Stretch</strong> Home page hero</figcaption></figure><figure><div class=illbox><video class=illv src="illustrations/table.mp4" poster="illustrations/table.jpg" muted loop playsinline autoplay preload="metadata" aria-label="On the table illustration"></video></div><figcaption><strong>On the table</strong> Hands-on treatment</figcaption></figure><figure><div class=illbox><video class=illv src="illustrations/knee.mp4" poster="illustrations/knee.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Knee illustration"></video></div><figcaption><strong>Knee</strong> Knee and sports injuries</figcaption></figure><figure><div class=illbox><video class=illv src="illustrations/desk.mp4" poster="illustrations/desk.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Desk illustration"></video></div><figcaption><strong>Desk</strong> Back and neck pain</figcaption></figure></div></section>
+<section id=components><h1>7. Components</h1><p>Each component as it renders in light and dark. Namespace <code>window.Spinefit</code>, React 18.</p><section class='comp'><div class=compdoc><h1>Badge</h1>
+<p>One or two uppercase words of status beside a name, with an icon for warning, critical and success tones.</p>
+<ul>
+<li><code>tone</code>: <code>critical</code> (overdue), <code>warning</code> (due soon), <code>action</code> (new), <code>success</code> (booked, paid, clocked in), <code>neutral</code> (waiting).</li>
+<li>The word carries the meaning; colour only reinforces it.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='Badge-light.html' style='height:80px'></iframe></div><div><div class=lbl>Dark</div><iframe src='Badge-dark.html' style='height:80px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>BookingBar</h1>
+<p>The sticky bottom bar on phones: a large "Book an assessment" button plus WhatsApp and call icon buttons.</p>
+<ul>
+<li>Show it only after the hero's booking button has scrolled out of view; hide it on the booking page itself.</li>
+<li>It pads itself with <code>env(safe-area-inset-bottom)</code> and uses <code>shadow-sheet</code>.</li>
+<li><code>detail</code> sits under the button: "KES 3,500 · see open times".</li>
+<li>It is never a pop-up or overlay and never covers the form.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='BookingBar-light.html' style='height:136px'></iframe></div><div><div class=lbl>Dark</div><iframe src='BookingBar-dark.html' style='height:136px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>Button</h1>
+<p>Buttons start an action; the label says the action as a verb plus what the person gets ("Book an assessment", never "Submit").</p>
+<ul>
+<li><code>variant</code>: <code>primary</code> (filled <code>action</code>) once per screen, for the most likely action. <code>tinted</code> for secondary actions like "Chat on WhatsApp". <code>plain</code> for tertiary ones like "Call the clinic". <code>destructive</code> only inside a confirmation, never as the default.</li>
+<li><code>size</code>: <code>lg</code> (52px, <code>control-lg</code>) for the main booking action on phones and in <code>BookingBar</code>; <code>md</code> (44px) everywhere else; <code>sm</code> (36px) only in Desk toolbars on tablet and desktop. Its hit area is still 44px.</li>
+<li><code>icon</code>: <code>chat</code>, <code>phone</code>, <code>check</code>, <code>clock</code>, <code>alert</code>. Icon-only buttons need <code>label</code>, which becomes the accessible name.</li>
+<li><code>loading</code>: shows a spinner in place of the label, keeps the width and disables the button.</li>
+<li><code>href</code>: renders a link styled as a button (for <code>wa.me</code> and <code>tel:</code> links).</li>
+<li><code>fullWidth</code>: phones only. On wider screens a button sizes to its label.</li>
+<li>Pressed state scales to 0.97 in 120ms; hover only applies on devices with a fine pointer.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='Button-light.html' style='height:216px'></iframe></div><div><div class=lbl>Dark</div><iframe src='Button-dark.html' style='height:216px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>ChoiceCards</h1>
+<p>Tappable radio cards for choosing one of two to six options, such as visit type; use them instead of a dropdown.</p>
+<ul>
+<li>Each option has <code>label</code>, optional <code>detail</code> and <code>price</code>. Prices are text in tabular numbers.</li>
+<li>Pre-select with <code>defaultValue</code> when the page already knows the answer, for example the visit type from a condition page.</li>
+<li>The selected card gets a 2px <code>action</code> border and a filled dot. The state is never colour alone.</li>
+<li>Pass <code>legend</code> as the question, in the patient's words.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='ChoiceCards-light.html' style='height:346px'></iframe></div><div><div class=lbl>Dark</div><iframe src='ChoiceCards-dark.html' style='height:346px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>LeadRow</h1>
+<p>A row in Desk's lead queue: who, where they came from, what they want, its status and when it's due.</p>
+<ul>
+<li><code>status</code>: <code>overdue</code>, <code>due</code>, <code>new</code>, <code>booked</code>, <code>waiting</code>. Overdue rows sort first.</li>
+<li><code>due</code> is relative while it's urgent ("22 min ago") and absolute once booked ("Mon 10:00").</li>
+<li>Never show a clinical reason in the row: the list may be visible at reception.</li>
+<li>The row opens the lead as a sheet; Enter and Space work as well as a tap.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='LeadRow-light.html' style='height:266px'></iframe></div><div><div class=lbl>Dark</div><iframe src='LeadRow-dark.html' style='height:266px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>PriceTable</h1>
+<p>Clinic prices as real text in a table, with what is included and what is needed.</p>
+<ul>
+<li><code>rows</code>: <code>[{name, note, price, each}]</code>. <code>each</code> shows the per-session cost for packages.</li>
+<li>List the single session first. Don't mark a "Most popular" row without booking data.</li>
+<li>Pair the page with <code>Offer</code> structured data. Never put prices in an image.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='PriceTable-light.html' style='height:396px'></iframe></div><div><div class=lbl>Dark</div><iframe src='PriceTable-dark.html' style='height:396px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>SlotPicker</h1>
+<p>Pick a day, then one open time; the booking flow's second step.</p>
+<ul>
+<li><code>days</code>: <code>[{id, weekday, date, slots:[{time, available}]}]</code>, for the next seven opening days, from real availability.</li>
+<li>Taken times stay visible, dashed and struck through, so the rhythm of the day reads at a glance. Never fake scarcity.</li>
+<li>A day with no open time says so and points to WhatsApp.</li>
+<li>Value is <code>"&lt;day id&gt; &lt;time&gt;"</code>. Each slot is 44px tall.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='SlotPicker-light.html' style='height:246px'></iframe></div><div><div class=lbl>Dark</div><iframe src='SlotPicker-dark.html' style='height:246px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>Steps</h1>
+<p>Progress through the booking flow: "Step 2 of 4 · Pick a time" over a segmented bar.</p>
+<ul>
+<li>Keep the flow to four steps; the bar shows how little is left.</li>
+<li><code>label</code> names the current step in plain words.</li>
+</ul></div><div class=frames><div><div class=lbl>Light</div><iframe src='Steps-light.html' style='height:126px'></iframe></div><div><div class=lbl>Dark</div><iframe src='Steps-dark.html' style='height:126px'></iframe></div></div></section><section class='comp'><div class=compdoc><h1>TextField</h1>
+<p>A labelled single-line input with help text or an inline error below it.</p>
+<ul>
+<li>The label always sits above the field. <code>placeholder</code> is an example, never the label.</li>
+<li>Set <code>type</code>, <code>inputMode</code> and <code>autoComplete</code>. Phone: <code>type="tel"</code>, <code>autoComplete="tel"</code>, <code>prefix="+254"</code>.</li>
+<li><code>help</code> explains why we ask ("We send your confirmation on WhatsApp"). <code>error</code> replaces it: one sentence on what happened, one on how to fix it.</li></section>
+</main>
+<script>function fit(f){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=(Math.max(d.body.scrollHeight,d.documentElement.scrollHeight)+4)+'px'}catch(e){}}
+var fr=[].slice.call(document.querySelectorAll('.frames iframe'));fr.forEach(function(f){f.addEventListener('load',function(){setTimeout(function(){fit(f)},800)})});setTimeout(function(){fr.forEach(fit)},2500);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});</script>
+</body></html>

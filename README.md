@@ -23,3 +23,12 @@ npm run dev
 
 - The site tells search engines to stay away until it is built with `SITE_LIVE=1`.
 - See `../docs/website-launch-checklist.md` for the facts the owner still has to confirm.
+
+## Preview on GitHub Pages
+
+Every push to `main` publishes a preview:
+
+- Website: https://asta39.github.io/spinefit/
+- Design system: https://asta39.github.io/spinefit/system/
+
+`npm run build:pages` makes the same static copy locally in `out/`. The preview is hidden from search engines. The `design-system/` folder is a static copy of the design system; its source lives outside this repository, so the copy has to be regenerated when the system changes.

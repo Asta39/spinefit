@@ -1,0 +1,45 @@
+<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:640px; height:288px; }
+  .navy { fill:var(--navy); }
+  .tint { fill:var(--action-tint); }
+  .sunk { fill:var(--surface-sunken); }
+  .vert { fill:var(--action); }
+  .accent { fill:var(--clinical); }
+  .words { position:absolute; left:var(--space-6); right:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-sans); font-size:112px; line-height:.9; font-weight:600; letter-spacing:-.035em; color:var(--ink-heading); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:15px; line-height:20px; color:var(--ink-secondary); }
+</style><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="bundle.js"></script></head><body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 640 288" width="640" height="288">
+<!--
+  blocks      navy 144x216 (the logo's ground, constant in both themes) · action-tint 192 wide bled off the top (the largest, it holds the spine) · surface-sunken 256 wide bleeding off the right · clinical 40x8 once (illustration highlight only) — about a third of 960x288
+  arrangement bottoms on one line space-6 above the edge; space-4 gutters; the tint column carries the pattern
+  pattern     vertebrae, from "Illustrations come from the logo's spine": 16-tall radius-md-ended pills in `action`, at a space-6 pitch, widening downward along a gentle S like a lumbar curve
+  scales      sides in space-4 multiples; gutters space-4; pitch space-6; corners radius-lg on blocks, pills rx 8 (half their height)
+-->
+<rect class="navy" x="16" y="48" width="144" height="216" rx="14"/>
+<rect class="tint" x="176" y="-16" width="192" height="280" rx="14"/>
+<rect class="sunk" x="384" y="120" width="272" height="144" rx="14"/>
+<rect class="accent" x="408" y="232" width="40" height="8" rx="4"/>
+<rect class="vert" x="248" y="16" width="48" height="16" rx="8"/>
+<rect class="vert" x="256" y="40" width="56" height="16" rx="8"/>
+<rect class="vert" x="264" y="64" width="56" height="16" rx="8"/>
+<rect class="vert" x="260" y="88" width="64" height="16" rx="8"/>
+<rect class="vert" x="260" y="112" width="64" height="16" rx="8"/>
+<rect class="vert" x="248" y="136" width="72" height="16" rx="8"/>
+<rect class="vert" x="236" y="160" width="72" height="16" rx="8"/>
+<rect class="vert" x="224" y="184" width="80" height="16" rx="8"/>
+<rect class="vert" x="216" y="208" width="80" height="16" rx="8"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Spinefit</h1>
+<p class="tag">Physiotherapy at GNF Mall, Karen. Calm, plain, bookable.</p>
+</div>
+</div>
+</body></html>
