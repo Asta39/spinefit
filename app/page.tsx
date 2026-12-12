@@ -27,12 +27,12 @@ export default function Home() {
         <p className="lead">
           At GNF Mall on Karen-Ngong Road. Your first visit is a full assessment and your first treatment, for <strong className="num">{visits[0].price}</strong>.
         </p>
+        <div className="tile stage">
+          <div className="stage-ill"><Loop name="stretch" eager /></div>
+        </div>
         <div className="actions center">
           <Btn href="/book">Book an assessment</Btn>
           <Btn href={whatsappUrl()} variant="tinted" icon="chat">Chat on WhatsApp</Btn>
-        </div>
-        <div className="tile stage">
-          <div className="stage-ill"><Loop name="stretch" eager /></div>
         </div>
         <ul className="hero-facts num">
           <li>Rated {site.reviews.rating} from {site.reviews.count} Google reviews</li>

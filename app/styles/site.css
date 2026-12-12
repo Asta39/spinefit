@@ -1,6 +1,6 @@
 /* Spinefit website: Apple white, gloss, lit tiles. Values follow the Spinefit design system. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 104px; }
 body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 26px; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
@@ -27,25 +27,35 @@ img, video { max-width: 100%; }
 .fine { font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
 
 /* header */
-.nav { position: sticky; top: 0; z-index: 20; background: var(--glass); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); }
-.nav-in { display: flex; align-items: center; justify-content: space-between; height: 52px; }
-.brand { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); text-decoration: none; }
-.nav-links { display: flex; align-items: center; gap: 32px; }
-.nav-links a:not(.sf-btn) { font-size: 13px; line-height: 18px; color: var(--ink); text-decoration: none; padding: 13px 0; }
-.nav-links a:not(.sf-btn):hover { color: var(--link); }
-.nav-menu { display: none; position: relative; }
-.nav-menu summary { list-style: none; width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; cursor: pointer; }
-.nav-menu summary::-webkit-details-marker { display: none; }
-.nav-sheet { position: fixed; left: 0; right: 0; top: 53px; padding: 8px 20px 24px; background: rgba(255,255,255,0.94); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; flex-direction: column; }
-.nav-sheet a:not(.sf-btn) { padding: 14px 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid var(--line); }
-.nav-sheet .sf-btn { margin-top: 20px; }
+/* The header: a floating pill of liquid glass. The glass itself comes from liquid-glass-react. */
+.nav-in { display: flex; align-items: center; gap: 8px; width: min(calc(100vw - 32px), 860px); height: 56px; padding: 0 10px 0 24px; color: var(--ink); text-shadow: none; }
+.brand { margin-right: auto; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 4px; margin-right: 8px; }
+.nav-links a { padding: 8px 14px; border-radius: 999px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); text-decoration: none; transition: background-color 200ms ease-out; }
+@media (hover: hover) and (pointer: fine) { .nav-links a:hover { background: rgba(11,31,75,0.07); } }
+.nav-toggle { display: none; position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(11,31,75,0.07); cursor: pointer; }
+.nav-toggle span { position: absolute; left: 12px; right: 12px; top: 50%; height: 1.5px; margin-top: -0.75px; border-radius: 2px; background: var(--navy); transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+.nav-toggle span:first-child { transform: translateY(-3.5px); } .nav-toggle span:last-child { transform: translateY(3.5px); }
+.nav.open .nav-toggle span:first-child { transform: rotate(45deg); } .nav.open .nav-toggle span:last-child { transform: rotate(-45deg); }
+.nav-glass { z-index: 30; }
+/* The phone menu: a full screen of frosted glass, links rising in one after another. */
+.menu { position: fixed; inset: 0; z-index: 25; display: flex; flex-direction: column; justify-content: space-between; padding: 116px 28px calc(28px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.86); -webkit-backdrop-filter: saturate(1.8) blur(28px); backdrop-filter: saturate(1.8) blur(28px); opacity: 0; visibility: hidden; transition: opacity 280ms ease-out, visibility 0s linear 280ms; }
+.nav.open .menu { opacity: 1; visibility: visible; transition: opacity 280ms ease-out; }
+.menu nav { display: flex; flex-direction: column; }
+.menu nav a { padding: 14px 0; font-size: clamp(34px, 10vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.menu nav a, .menu-foot { opacity: 0; transform: translateY(18px); transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1), transform 520ms cubic-bezier(0.23, 1, 0.32, 1); }
+.nav.open .menu nav a, .nav.open .menu-foot { opacity: 1; transform: none; }
+.nav:not(.open) .menu nav a, .nav:not(.open) .menu-foot { transition-delay: 0s !important; transition-duration: 0s; }
+.menu-foot { display: flex; flex-direction: column; gap: 12px; }
+.menu-foot p { margin-top: 8px; text-align: center; font-size: 15px; color: var(--ink-secondary); } .menu-foot p a { color: var(--ink); }
+main { padding-top: 104px; }
 
 /* sections */
 .section { padding-top: 96px; }
 .section-head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-bottom: 40px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .actions.center { justify-content: center; }
-.hero { padding-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.hero { padding-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 .hero .h-hero { max-width: 1000px; }
 .hero .lead { max-width: 780px; }
 
@@ -176,8 +186,9 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 
 @media (max-width: 900px) {
   .wrap { padding-inline: 20px; }
-  .nav-links { display: none; } .nav-menu { display: block; }
-  .section { padding-top: 64px; } .hero { padding-top: 40px; } .closing { padding-block: 72px; }
+  .nav-links, .nav-book { display: none; } .nav-toggle { display: block; } .nav-in { padding-left: 20px; padding-right: 8px; }
+  main { padding-top: 88px; }
+  .section { padding-top: 64px; } .hero { padding-top: 24px; } .closing { padding-block: 72px; }
   .grid { grid-template-columns: minmax(0, 1fr); } .grid > * { grid-column: auto; }
   .grid { gap: 48px; }
   .stage { height: 380px; margin-top: 0; } .stage-ill { width: 360px; height: 360px; max-width: 100%; }
@@ -195,5 +206,6 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .menu, .menu nav a, .menu-foot, .nav-toggle span { transition: none !important; transform: none; }
   .faq summary::after { transition: none; }
 }
