@@ -38,6 +38,8 @@ img, video { max-width: 100%; }
 .nav-toggle span:first-child { transform: translateY(-3.5px); } .nav-toggle span:last-child { transform: translateY(3.5px); }
 .nav.open .nav-toggle span:first-child { transform: rotate(45deg); } .nav.open .nav-toggle span:last-child { transform: rotate(-45deg); }
 .nav-glass { z-index: 30; }
+/* No drop shadow under the pill: a hairline edge keeps it visible on white. */
+.nav-glass .glass { box-shadow: 0 0 0 1px rgba(11,31,75,0.08) !important; }
 /* The phone menu: a full screen of frosted glass, links rising in one after another. */
 .menu { position: fixed; inset: 0; z-index: 25; display: flex; flex-direction: column; justify-content: space-between; padding: 116px 28px calc(28px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.86); -webkit-backdrop-filter: saturate(1.8) blur(28px); backdrop-filter: saturate(1.8) blur(28px); opacity: 0; visibility: hidden; transition: opacity 280ms ease-out, visibility 0s linear 280ms; }
 .nav.open .menu { opacity: 1; visibility: visible; transition: opacity 280ms ease-out; }
@@ -55,7 +57,7 @@ main { padding-top: 104px; }
 .section-head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-bottom: 40px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .actions.center { justify-content: center; }
-.hero { padding-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.hero { padding-top: 88px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 .hero .h-hero { max-width: 1000px; }
 .hero .lead { max-width: 780px; }
 
@@ -188,7 +190,7 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
   .wrap { padding-inline: 20px; }
   .nav-links, .nav-book { display: none; } .nav-toggle { display: block; } .nav-in { padding-left: 20px; padding-right: 8px; }
   main { padding-top: 88px; }
-  .section { padding-top: 64px; } .hero { padding-top: 24px; } .closing { padding-block: 72px; }
+  .section { padding-top: 64px; } .hero { padding-top: 56px; } .closing { padding-block: 72px; }
   .grid { grid-template-columns: minmax(0, 1fr); } .grid > * { grid-column: auto; }
   .grid { gap: 48px; }
   .stage { height: 380px; margin-top: 0; } .stage-ill { width: 360px; height: 360px; max-width: 100%; }
