@@ -214,6 +214,15 @@ a.tile { display: flex; flex-direction: column; text-decoration: none; }
 .chip[aria-pressed="true"] { border-color: var(--action); background: var(--action); color: var(--on-action); }
 .day { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; height: 64px; padding: 0 12px; border-radius: 18px; }
 .day small { font-size: 12px; line-height: 14px; font-weight: 500; opacity: 0.8; }
+/* Booking: notices and the confirmed state. */
+.book-note { margin: 0; padding: 14px 16px; border-radius: var(--radius-md); font-size: 16px; line-height: 24px; font-weight: 500; }
+.book-note.is-warn { background: var(--warning-tint); color: var(--warning); }
+.book-note.is-bad { background: var(--critical-tint); color: var(--critical); }
+.book-note.is-good { background: var(--success-tint); color: var(--success); }
+.book-done { display: flex; flex-direction: column; gap: 20px; padding: 40px 0; border-top: 1px solid var(--line); }
+.book-done-tag { margin: 0; font-weight: 600; color: var(--success); }
+.book-done-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.sf-day:disabled { opacity: 0.4; cursor: not-allowed; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
 /* illustration loops */
